@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
+import { useSessionCount } from '../features/sessions/useSessionCount.js'
 import { formatClock } from '../utils/dateTime.js'
 
 const Topbar = () => {
   const [now, setNow] = useState(() => new Date())
+  const sessions = useSessionCount()
   const clock = formatClock(now)
 
   useEffect(() => {
@@ -26,6 +28,9 @@ const Topbar = () => {
         <span className="inventory__clock-weekday">{clock.weekday}</span>
         <span className="inventory__clock-main">
           <span>{clock.date}</span>
+          <span className="inventory__sessions" aria-label="Активные сессии">
+            {sessions}
+          </span>
           <span className="inventory__clock-time">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="1.6" />
