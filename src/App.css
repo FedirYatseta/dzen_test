@@ -10,10 +10,22 @@
 }
 
 .inventory__topbar {
+  display: flex;
   height: 51px;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 28px;
   border-bottom: 1px solid #edf1ef;
   background: #fff;
   box-shadow: 0 2px 8px rgb(48 62 58 / 5%);
+}
+
+.inventory__clock {
+  color: #5f6869;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.3px;
 }
 
 .inventory__layout {
