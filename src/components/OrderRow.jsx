@@ -1,4 +1,9 @@
-import { formatDate } from '../utils/productFormatters.js'
+import {
+  formatLongDate,
+  formatShortDate,
+  formatUahAmount,
+  formatUsdAmount,
+} from '../utils/productFormatters.js'
 import DeleteButton from './DeleteButton.jsx'
 
 const OrderRow = ({ order, products, selected, onSelect, onDelete }) => {
@@ -37,14 +42,14 @@ const OrderRow = ({ order, products, selected, onSelect, onDelete }) => {
           </span>
         </div>
         <span className="inventory__order-date">
-          <small>Дата прихода</small>
           <time dateTime={order.date.replace(' ', 'T')}>
-            {formatDate(order.date)}
+            {formatLongDate(order.date)}
           </time>
+          <small>{formatShortDate(order.date)}</small>
         </span>
         <div className="inventory__order-price">
-          <small>{totalByCurrency('USD')} $</small>
-          <b>{totalByCurrency('UAH')} UAH</b>
+          <small>{formatUsdAmount(totalByCurrency('USD'))}</small>
+          <b>{formatUahAmount(totalByCurrency('UAH'))}</b>
         </div>
       </button>
       <DeleteButton label="Удалить приход" onClick={() => onDelete(order)} />

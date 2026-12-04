@@ -216,13 +216,17 @@
 }
 
 .inventory__orders-layout--selected .inventory__order {
+  position: relative;
   grid-template-columns: minmax(0, 1fr);
-  padding-right: 14px;
+  padding-right: 0;
+  overflow: hidden;
 }
 
 .inventory__orders-layout--selected .inventory__order-select {
-  grid-template-columns: minmax(0, 1fr) 100px 22px;
-  gap: 8px;
+  width: 100%;
+  grid-template-columns: auto auto minmax(16px, 1fr);
+  gap: 16px;
+  padding-right: 66px;
 }
 
 .inventory__orders-layout--selected .inventory__order-title,
@@ -231,23 +235,19 @@
   display: none;
 }
 
-.inventory__orders-layout--selected .inventory__order-list-icon,
-.inventory__orders-layout--selected .inventory__order-date small {
-  display: none;
-}
-
 .inventory__orders-layout--selected .inventory__order-date {
-  text-align: right;
+  text-align: left;
 }
 
 .inventory__order--selected .inventory__order-select::after {
-  grid-column: 3;
-  grid-row: 1;
-  justify-self: center;
-  color: #fff;
-  content: "›";
-  font-size: 30px;
-  font-weight: 400;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  width: 54px;
+  background: #d5dee3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 20'%3E%3Cpath d='M2 2l8 8-8 8' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px 20px no-repeat;
+  content: "";
 }
 
 .inventory__orders {
@@ -278,10 +278,12 @@
   transform: translateY(-1px);
 }
 
-.inventory__order--selected {
-  border-color: #a9cb88;
-  background: #f5faef;
-  box-shadow: 0 0 0 1px rgb(121 189 54 / 10%);
+.inventory__order--selected,
+.inventory__order--selected:hover {
+  border-color: #e2e9e5;
+  background: #fff;
+  box-shadow: 0 4px 14px rgb(50 65 60 / 4%);
+  transform: none;
 }
 
 .inventory__order-select {
@@ -308,10 +310,12 @@
 .inventory__order-title {
   overflow: hidden;
   margin: 0;
-  color: #34444b;
-  font-size: 18px;
-  font-weight: 650;
+  color: #5d7392;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: underline;
   text-overflow: ellipsis;
+  text-underline-offset: 3px;
   white-space: nowrap;
 }
 
@@ -378,14 +382,13 @@
 }
 
 .inventory__order-date small {
-  color: #899a91;
-  font-size: 10px;
-  letter-spacing: .04em;
-  text-transform: uppercase;
+  color: #9aa6aa;
+  font-size: 12px;
 }
 
 .inventory__order-date time {
-  font-size: 13px;
+  color: #5f6b70;
+  font-size: 14px;
 }
 
 .inventory__order-price small,
@@ -417,16 +420,40 @@
 }
 
 .inventory__order-details-header {
-  padding: 24px 30px 18px;
-  border-bottom: 1px solid #edf1f2;
+  padding: 22px 28px 8px;
 }
 
 .inventory__order-details-header h2 {
   margin: 0;
-  color: #35444a;
-  font-size: 20px;
+  color: #2f3a40;
+  font-size: 18px;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.35;
+}
+
+.inventory__order-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #7b868c;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.inventory__order-add-icon {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border-radius: 50%;
+  background: #8bc83f;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
 }
 
 .inventory__order-details-close {
@@ -511,11 +538,9 @@
 }
 
 .inventory__order-product-info b {
-  color: #34444b;
+  color: #3c4a50;
   font-size: 14px;
-  font-weight: 400;
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  font-weight: 500;
 }
 
 .inventory__order-product-info small {
