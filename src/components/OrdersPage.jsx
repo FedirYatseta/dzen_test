@@ -1,11 +1,9 @@
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate, useParams } from 'react-router-dom'
-import { orderRemoved, selectOrders } from '../features/orders/ordersSlice.js'
-import {
-  productsRemovedByOrder,
-  selectProducts,
-} from '../features/products/productsSlice.js'
+import { deleteOrder } from '../api/catalog.js'
+import { selectOrders } from '../features/orders/ordersSlice.js'
+import { selectProducts } from '../features/products/productsSlice.js'
 import DeleteOrderDialog from './DeleteOrderDialog.jsx'
 import OrderDetails from './OrderDetails.jsx'
 import OrderRow from './OrderRow.jsx'
@@ -23,9 +21,8 @@ const OrdersPage = () => {
     (product) => product.order === selectedOrder?.id,
   )
 
-  const confirmDelete = () => {
-    dispatch(orderRemoved(orderToDelete.id))
-    dispatch(productsRemovedByOrder(orderToDelete.id))
+  const confirmDelete = async () => {
+    await dispatch(deleteOrder(orderToDelete.id))
     if (selectedOrder?.id === orderToDelete.id) navigate('/orders')
     setOrderToDelete(null)
   }

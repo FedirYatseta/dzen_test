@@ -1,5 +1,8 @@
-import './App.css'
+import { useEffect } from 'react'
+import { useDispatch } from 'react-redux'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { loadCatalog } from './api/catalog.js'
+import './App.css'
 import OrdersPage from './components/OrdersPage.jsx'
 import ProductsPage from './components/ProductsPage.jsx'
 import Sidebar from './components/Sidebar.jsx'
@@ -23,16 +26,24 @@ const PageRoutes = () => {
   )
 }
 
-const App = () => (
-  <BrowserRouter>
-    <div className="inventory">
-      <Topbar />
-      <div className="inventory__layout row g-0">
-        <Sidebar />
-        <PageRoutes />
+const App = () => {
+  const dispatch = useDispatch()
+
+  useEffect(() => {
+    dispatch(loadCatalog())
+  }, [dispatch])
+
+  return (
+    <BrowserRouter>
+      <div className="inventory">
+        <Topbar />
+        <div className="inventory__layout row g-0">
+          <Sidebar />
+          <PageRoutes />
+        </div>
       </div>
-    </div>
-  </BrowserRouter>
-)
+    </BrowserRouter>
+  )
+}
 
 export default App
