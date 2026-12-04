@@ -10,6 +10,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 COPY server ./server
+COPY src/data ./src/data
 COPY --from=build /app/dist ./dist
 ENV SOCKET_HOST=0.0.0.0
 ENV CLIENT_ORIGIN=http://localhost:3001
