@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
+import { readProductType, writeProductType } from '../features/products/productTypeStorage.js'
 import { selectProducts } from '../features/products/productsSlice.js'
 import ProductFilters from './ProductFilters.jsx'
 import ProductTable from './ProductTable.jsx'
@@ -7,10 +8,24 @@ import ProductTable from './ProductTable.jsx'
 const ProductsPage = () => {
   const products = useSelector(selectProducts)
   const types = [...new Set(products.map(({ type }) => type))]
-  const [selectedType, setSelectedType] = useState('')
+  const [selectedType, setSelectedType] = useState(readProductType)
   const filteredProducts = products.filter(
     ({ type }) => !selectedType || type === selectedType,
   )
+
+  const changeType = (type) => {
+    writeProductType(type)
+    setSelectedType(type)
+  }
+
+
+  useEffect(() => {
+    if (!selectedType || products.length === 0) return
+    const typeExists = products.some((product) => product.type === selectedType)
+    if (typeExists) return
+    setSelectedType('')
+    writeProductType('')
+  }, [products, selectedType])
 
   return (
     <main className="inventory__main col" id="products">
@@ -19,7 +34,7 @@ const ProductsPage = () => {
         <ProductFilters
           types={types}
           selectedType={selectedType}
-          onTypeChange={setSelectedType}
+          onTypeChange={changeType}
         />
       </div>
       <ProductTable products={filteredProducts} />
