@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { io } from 'socket.io-client'
 
-const socketUrl = import.meta.env.VITE_SOCKET_URL ?? 'http://localhost:3001'
+const socketUrl = import.meta.env.VITE_SOCKET_URL || undefined
 const socketKey = '__inventorySessionSocket'
 
 if (!globalThis[socketKey]) {

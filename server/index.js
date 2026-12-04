@@ -2,6 +2,7 @@ import { createServer } from 'node:http'
 import { Server } from 'socket.io'
 import { listOrders, listProducts, removeOrder } from './catalog.js'
 import { config } from './config.js'
+import { serveClient } from './static.js'
 
 const sendJson = (res, status, body) => {
   res.writeHead(status, { 'Content-Type': 'application/json' })
@@ -52,7 +53,12 @@ const httpServer = createServer((req, res) => {
     return
   }
 
-  sendJson(res, 404, { message: 'Not found' })
+  if (url.pathname.startsWith('/api')) {
+    sendJson(res, 404, { message: 'Not found' })
+    return
+  }
+
+  serveClient(req, res, url.pathname)
 })
 
 const io = new Server(httpServer, {
