@@ -10,5 +10,9 @@ export default defineConfig(({ mode }) => {
       host: env.CLIENT_HOST || 'localhost',
       port: Number(env.CLIENT_PORT || 5173),
     },
+    test: {
+      environment: 'node',
+      include: ['src/**/*.test.js'],
+    },
   }
 })

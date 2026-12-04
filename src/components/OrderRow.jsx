@@ -3,6 +3,7 @@ import {
   formatShortDate,
   formatUahAmount,
   formatUsdAmount,
+  sumPrices,
 } from '../utils/productFormatters.js'
 import DeleteButton from './DeleteButton.jsx'
 
@@ -10,11 +11,7 @@ const OrderRow = ({ order, products, selected, onSelect, onDelete }) => {
   const productsForOrder = products.filter((product) => product.order === order.id)
   const productsLabel =
     productsForOrder.length === 1 ? 'Продукт' : 'Продукта'
-  const totalByCurrency = (currency) =>
-    productsForOrder.reduce((total, product) => {
-      const price = product.price.find((item) => item.symbol === currency)
-      return total + (price?.value ?? 0)
-    }, 0)
+  const totalByCurrency = (currency) => sumPrices(productsForOrder, currency)
 
   return (
     <article

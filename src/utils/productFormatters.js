@@ -48,3 +48,9 @@ export const getDefaultPrice = ({ price }) =>
 
 export const getUsdPrice = ({ price }) =>
   price.find(({ symbol }) => symbol === 'USD') ?? price[0]
+
+export const sumPrices = (products, symbol) =>
+  products.reduce((total, product) => {
+    const price = product.price.find((item) => item.symbol === symbol)
+    return total + (price?.value ?? 0)
+  }, 0)
