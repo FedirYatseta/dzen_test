@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
+import { useNavigate, useParams } from 'react-router-dom'
 import { orderRemoved, selectOrders } from '../features/orders/ordersSlice.js'
 import {
   productsRemovedByOrder,
@@ -11,19 +12,21 @@ import OrderRow from './OrderRow.jsx'
 
 const OrdersPage = () => {
   const dispatch = useDispatch()
+  const navigate = useNavigate()
+  const { orderId } = useParams()
   const orders = useSelector(selectOrders)
   const products = useSelector(selectProducts)
-  const [selectedOrderId, setSelectedOrderId] = useState(null)
   const [orderToDelete, setOrderToDelete] = useState(null)
+  const selectedOrderId = Number(orderId)
   const selectedOrder = orders.find(({ id }) => id === selectedOrderId)
   const selectedProducts = products.filter(
-    (product) => product.order === selectedOrderId,
+    (product) => product.order === selectedOrder?.id,
   )
 
   const confirmDelete = () => {
     dispatch(orderRemoved(orderToDelete.id))
     dispatch(productsRemovedByOrder(orderToDelete.id))
-    if (selectedOrderId === orderToDelete.id) setSelectedOrderId(null)
+    if (selectedOrder?.id === orderToDelete.id) navigate('/orders')
     setOrderToDelete(null)
   }
 
@@ -50,7 +53,7 @@ const OrdersPage = () => {
               order={order}
               products={products}
               selected={order.id === selectedOrderId}
-              onSelect={() => setSelectedOrderId(order.id)}
+              onSelect={() => navigate(`/orders/${order.id}`)}
               onDelete={setOrderToDelete}
               key={order.id}
             />
@@ -60,7 +63,7 @@ const OrdersPage = () => {
           <OrderDetails
             order={selectedOrder}
             products={selectedProducts}
-            onClose={() => setSelectedOrderId(null)}
+            onClose={() => navigate('/orders')}
           />
         )}
       </div>
