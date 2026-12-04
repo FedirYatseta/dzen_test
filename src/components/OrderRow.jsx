@@ -1,7 +1,7 @@
 import { formatDate } from '../utils/productFormatters.js'
 import DeleteButton from './DeleteButton.jsx'
 
-const OrderRow = ({ order, products, selected, onSelect }) => {
+const OrderRow = ({ order, products, selected, onSelect, onDelete }) => {
   const productsForOrder = products.filter((product) => product.order === order.id)
   const productsLabel =
     productsForOrder.length === 1 ? 'Продукт' : 'Продукта'
@@ -47,7 +47,7 @@ const OrderRow = ({ order, products, selected, onSelect }) => {
           <b>{totalByCurrency('UAH')} UAH</b>
         </div>
       </button>
-      <DeleteButton label="Удалить приход" />
+      <DeleteButton label="Удалить приход" onClick={() => onDelete(order)} />
     </article>
   )
 }

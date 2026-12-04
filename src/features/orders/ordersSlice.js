@@ -6,8 +6,14 @@ const ordersSlice = createSlice({
   initialState: {
     items: initialOrders,
   },
-  reducers: {},
+  reducers: {
+    orderRemoved(state, action) {
+      state.items = state.items.filter((order) => order.id !== action.payload)
+    },
+  },
 })
+
+export const { orderRemoved } = ordersSlice.actions
 
 export const selectOrders = (state) => state.orders.items
 

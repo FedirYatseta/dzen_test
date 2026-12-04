@@ -1,18 +1,31 @@
 import { useState } from 'react'
-import { useSelector } from 'react-redux'
-import { selectOrders } from '../features/orders/ordersSlice.js'
-import { selectProducts } from '../features/products/productsSlice.js'
+import { useDispatch, useSelector } from 'react-redux'
+import { orderRemoved, selectOrders } from '../features/orders/ordersSlice.js'
+import {
+  productsRemovedByOrder,
+  selectProducts,
+} from '../features/products/productsSlice.js'
+import DeleteOrderDialog from './DeleteOrderDialog.jsx'
 import OrderDetails from './OrderDetails.jsx'
 import OrderRow from './OrderRow.jsx'
 
 const OrdersPage = () => {
+  const dispatch = useDispatch()
   const orders = useSelector(selectOrders)
   const products = useSelector(selectProducts)
   const [selectedOrderId, setSelectedOrderId] = useState(null)
+  const [orderToDelete, setOrderToDelete] = useState(null)
   const selectedOrder = orders.find(({ id }) => id === selectedOrderId)
   const selectedProducts = products.filter(
     (product) => product.order === selectedOrderId,
   )
+
+  const confirmDelete = () => {
+    dispatch(orderRemoved(orderToDelete.id))
+    dispatch(productsRemovedByOrder(orderToDelete.id))
+    if (selectedOrderId === orderToDelete.id) setSelectedOrderId(null)
+    setOrderToDelete(null)
+  }
 
   return (
     <main className="inventory__main inventory__main--orders col" id="orders">
@@ -38,6 +51,7 @@ const OrdersPage = () => {
               products={products}
               selected={order.id === selectedOrderId}
               onSelect={() => setSelectedOrderId(order.id)}
+              onDelete={setOrderToDelete}
               key={order.id}
             />
           ))}
@@ -50,6 +64,15 @@ const OrdersPage = () => {
           />
         )}
       </div>
+      {orderToDelete && (
+        <DeleteOrderDialog
+          products={products.filter(
+            (product) => product.order === orderToDelete.id,
+          )}
+          onCancel={() => setOrderToDelete(null)}
+          onConfirm={confirmDelete}
+        />
+      )}
     </main>
   )
 }
