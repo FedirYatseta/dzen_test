@@ -1,9 +1,11 @@
 import { useState } from 'react'
-import { products } from '../data/products.js'
+import { useSelector } from 'react-redux'
+import { selectProducts } from '../features/products/productsSlice.js'
 import ProductFilters from './ProductFilters.jsx'
 import ProductTable from './ProductTable.jsx'
 
 const ProductsPage = () => {
+  const products = useSelector(selectProducts)
   const types = [...new Set(products.map(({ type }) => type))]
   const specifications = [
     ...new Set(products.map(({ specification }) => specification)),

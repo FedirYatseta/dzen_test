@@ -1,10 +1,13 @@
 import { useState } from 'react'
-import { orders } from '../data/orders.js'
-import { products } from '../data/products.js'
+import { useSelector } from 'react-redux'
+import { selectOrders } from '../features/orders/ordersSlice.js'
+import { selectProducts } from '../features/products/productsSlice.js'
 import OrderDetails from './OrderDetails.jsx'
 import OrderRow from './OrderRow.jsx'
 
 const OrdersPage = () => {
+  const orders = useSelector(selectOrders)
+  const products = useSelector(selectProducts)
   const [selectedOrderId, setSelectedOrderId] = useState(null)
   const selectedOrder = orders.find(({ id }) => id === selectedOrderId)
   const selectedProducts = products.filter(
