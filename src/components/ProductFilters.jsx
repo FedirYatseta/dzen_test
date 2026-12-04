@@ -1,11 +1,4 @@
-const ProductFilters = ({
-  types,
-  specifications,
-  selectedType,
-  selectedSpecification,
-  onTypeChange,
-  onSpecificationChange,
-}) => (
+const ProductFilters = ({ types, selectedType, onTypeChange }) => (
   <div className="inventory__filters">
     <label className="inventory__filter">
       <span className="inventory__filter-label">Тип:</span>
@@ -18,20 +11,6 @@ const ProductFilters = ({
         <option value="">Все</option>
         {types.map((type) => (
           <option key={type} value={type}>{type}</option>
-        ))}
-      </select>
-    </label>
-    <label className="inventory__filter">
-      <span className="inventory__filter-label">Спецификация:</span>
-      <select
-        className="inventory__filter-select form-select"
-        value={selectedSpecification}
-        onChange={(event) => onSpecificationChange(event.target.value)}
-        aria-label="Спецификация"
-      >
-        <option value="">Все</option>
-        {specifications.map((specification) => (
-          <option key={specification} value={specification}>{specification}</option>
         ))}
       </select>
     </label>

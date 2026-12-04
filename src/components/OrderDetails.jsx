@@ -15,10 +15,6 @@ const OrderDetails = ({ order, products, onClose }) => (
     </button>
     <header className="inventory__order-details-header">
       <h2>{order.title}</h2>
-      <button className="inventory__order-add" type="button">
-        <span className="inventory__order-add-icon" aria-hidden="true">+</span>
-        Добавить продукт
-      </button>
     </header>
     <div className="inventory__order-product-list">
       {products.length ? (

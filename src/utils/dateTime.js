@@ -1,12 +1,32 @@
 const pad = (value) => String(value).padStart(2, '0')
 
-export const formatDateTime = (date) => {
-  const day = pad(date.getDate())
-  const month = pad(date.getMonth() + 1)
-  const year = date.getFullYear()
-  const hours = pad(date.getHours())
-  const minutes = pad(date.getMinutes())
-  const seconds = pad(date.getSeconds())
+const WEEKDAYS = [
+  'Воскресенье',
+  'Понедельник',
+  'Вторник',
+  'Среда',
+  'Четверг',
+  'Пятница',
+  'Суббота',
+]
 
-  return `${day} / ${month} / ${year} ${hours}:${minutes}:${seconds}`
-}
+const MONTHS_SHORT = [
+  'Янв',
+  'Фев',
+  'Мар',
+  'Апр',
+  'Май',
+  'Июн',
+  'Июл',
+  'Авг',
+  'Сен',
+  'Окт',
+  'Ноя',
+  'Дек',
+]
+
+export const formatClock = (date) => ({
+  weekday: WEEKDAYS[date.getDay()],
+  date: `${pad(date.getDate())} ${MONTHS_SHORT[date.getMonth()]}, ${date.getFullYear()}`,
+  time: `${pad(date.getHours())}:${pad(date.getMinutes())}`,
+})
