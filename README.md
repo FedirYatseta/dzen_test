@@ -1,24 +1,24 @@
 # Dzen
 
-Стартовий проєкт на React з Vite, Redux Toolkit та Bootstrap.
+A starter project built with React, Vite, Redux Toolkit, and Bootstrap.
 
-## Запуск
+## Getting Started
 
 ```bash
 npm install
 npm run dev
 ```
 
-Для production-збірки виконайте `npm run build`, для перевірки стилю коду —
-`npm run lint`.
+Use `npm run build` to create a production build, and `npm run lint` to run
+the code linter.
 
-## Структура
+## Project Structure
 
-- `src/app/store.js` — конфігурація Redux store.
-- `src/features/` — Redux slices та функціональні модулі.
-- `src/App.jsx` і `src/App.css` — стартовий екран та BEM-стилі.
-- `src/index.css` — глобальні стилі.
+- `src/app/store.js` — Redux store configuration.
+- `src/features/` — Redux slices and feature modules.
+- `src/App.jsx` and `src/App.css` — the starter screen and BEM styles.
+- `src/index.css` — global styles.
 
-Bootstrap підключений глобально у `src/main.jsx`. Власні класи компонента
-використовують BEM-іменування з блоком `app`.
+Bootstrap is imported globally in `src/main.jsx`. Component-specific classes
+follow BEM naming conventions with the `app` block.
 "# dzen_test" 
