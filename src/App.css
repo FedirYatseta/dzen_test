@@ -122,10 +122,34 @@
   animation: inventory-page-in 280ms ease;
 }
 
+.inventory__main--loading {
+  display: grid;
+  place-items: center;
+}
+
 .inventory__loading {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
   margin: 0;
   color: #8b969c;
   font-size: 14px;
+  font-weight: 600;
+}
+
+.inventory__loading-spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid #e3ebe4;
+  border-top-color: #79bd36;
+  border-radius: 50%;
+  animation: inventory-spin 0.7s linear infinite;
+}
+
+@keyframes inventory-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .inventory__sidebar {
@@ -1425,7 +1449,8 @@
 @media (prefers-reduced-motion: reduce) {
   .inventory__pages,
   .inventory__order-details,
-  .inventory__modal {
+  .inventory__modal,
+  .inventory__loading-spinner {
     animation: none;
   }
 }

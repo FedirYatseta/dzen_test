@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { loadCatalog } from './api/catalog.js'
+import { selectCatalogReady } from './features/catalog/catalogSlice.js'
 import { useI18n } from './i18n/LocaleProvider.jsx'
 import './App.css'
 import Sidebar from './components/Sidebar.jsx'
@@ -14,13 +15,17 @@ const PageFallback = () => {
   const { t } = useI18n()
 
   return (
-    <main className="inventory__main col" aria-busy="true">
-      <p className="inventory__loading" role="status">{t('loading')}</p>
+    <main className="inventory__main inventory__main--loading col" aria-busy="true">
+      <p className="inventory__loading" role="status">
+        <span className="inventory__loading-spinner" aria-hidden="true" />
+        {t('loading')}
+      </p>
     </main>
   )
 }
 
 const PageRoutes = () => {
+  const catalogReady = useSelector(selectCatalogReady)
   const location = useLocation()
   const pageKey = location.pathname.startsWith('/orders')
     ? '/orders'
@@ -29,12 +34,16 @@ const PageRoutes = () => {
   return (
     <div className="inventory__pages col" key={pageKey}>
       <Suspense fallback={<PageFallback />}>
-        <Routes location={location}>
-          <Route path="/orders/:orderId?" element={<OrdersPage />} />
-          <Route path="/products" element={<ProductsPage />} />
-          <Route path="/" element={<Navigate to="/products" replace />} />
-          <Route path="*" element={<Navigate to="/products" replace />} />
-        </Routes>
+        {catalogReady ? (
+          <Routes location={location}>
+            <Route path="/orders/:orderId?" element={<OrdersPage />} />
+            <Route path="/products" element={<ProductsPage />} />
+            <Route path="/" element={<Navigate to="/products" replace />} />
+            <Route path="*" element={<Navigate to="/products" replace />} />
+          </Routes>
+        ) : (
+          <PageFallback />
+        )}
       </Suspense>
     </div>
   )
