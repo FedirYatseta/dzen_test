@@ -10,6 +10,7 @@ export const messages = {
     sessions: { label: 'Активные сессии' },
     orders: {
       title: 'Приходы',
+      chart: 'Суммы приходов',
       add: 'Добавить приход',
       list: 'Список приходов',
       open: 'Открыть приход: {title}',
@@ -55,6 +56,7 @@ export const messages = {
     sessions: { label: 'Активні сесії' },
     orders: {
       title: 'Приходи',
+      chart: 'Суми приходів',
       add: 'Додати прихід',
       list: 'Список приходів',
       open: 'Відкрити прихід: {title}',
@@ -100,6 +102,7 @@ export const messages = {
     sessions: { label: 'Active sessions' },
     orders: {
       title: 'Orders',
+      chart: 'Order totals',
       add: 'Add order',
       list: 'Order list',
       open: 'Open order: {title}',

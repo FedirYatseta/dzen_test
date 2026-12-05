@@ -41,3 +41,13 @@ export const sumPrices = (products, symbol) =>
     const price = product.price.find((item) => item.symbol === symbol)
     return total + (price?.value ?? 0)
   }, 0)
+
+export const orderTotals = (orders, products, symbol) =>
+  orders.map((order) => ({
+    id: order.id,
+    title: order.title,
+    total: sumPrices(
+      products.filter((product) => product.order === order.id),
+      symbol,
+    ),
+  }))

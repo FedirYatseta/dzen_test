@@ -5,6 +5,7 @@ import {
   formatShortDate,
   formatUahAmount,
   formatUsdAmount,
+  orderTotals,
   sumPrices,
 } from './productFormatters.js'
 
@@ -51,5 +52,22 @@ describe('order totals', () => {
   it('groups thousands in both currencies', () => {
     expect(formatUsdAmount(13000)).toBe('13 000 $')
     expect(formatUahAmount(1000.5)).toBe('1 000.50 грн')
+  })
+
+  it('totals each order in the selected currency', () => {
+    const orders = [
+      { id: 1, title: 'Order 1' },
+      { id: 2, title: 'Order 2' },
+    ]
+    const catalog = [
+      { order: 1, price: price(100, 2600) },
+      { order: 1, price: price(200, 5200) },
+      { order: 2, price: price(50, 1300) },
+    ]
+
+    expect(orderTotals(orders, catalog, 'USD')).toEqual([
+      { id: 1, title: 'Order 1', total: 300 },
+      { id: 2, title: 'Order 2', total: 50 },
+    ])
   })
 })
