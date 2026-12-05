@@ -1,3 +1,4 @@
+import { X } from 'lucide-react'
 import { useI18n } from '../i18n/LocaleProvider.jsx'
 import OrderProductRow from './OrderProductRow.jsx'
 
@@ -15,7 +16,7 @@ const OrderDetails = ({ order, products, onClose }) => {
       aria-label={t('orders.close')}
       onClick={onClose}
     >
-      ×
+      <X aria-hidden="true" />
     </button>
     <header className="inventory__order-details-header">
       <h2>{order.title}</h2>

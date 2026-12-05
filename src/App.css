@@ -270,10 +270,12 @@
   box-shadow: 0 4px 9px rgb(91 155 46 / 22%);
   color: #fff;
   cursor: pointer;
-  font-size: 25px;
-  font-weight: 300;
-  line-height: 1;
   transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.inventory__add-button svg {
+  width: 22px;
+  height: 22px;
 }
 
 .inventory__add-button:hover {
@@ -434,8 +436,20 @@
   bottom: 0;
   display: grid;
   width: 54px;
-  background: #d5dee3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 20'%3E%3Cpath d='M2 2l8 8-8 8' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px 20px no-repeat;
+  background: #d5dee3;
   content: "";
+}
+
+.inventory__order-arrow {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  color: #fff;
+  pointer-events: none;
+  transform: translateY(-50%);
 }
 
 .inventory__orders {
@@ -520,35 +534,19 @@
 }
 
 .inventory__order-list-icon {
-  display: flex;
+  display: grid;
   width: 38px;
   height: 38px;
   flex: 0 0 auto;
-  flex-direction: column;
-  justify-content: center;
-  gap: 4px;
-  padding: 0 8px 0 12px;
+  place-items: center;
   border: 1px solid #d5e0e4;
   border-radius: 50%;
+  color: #68818d;
 }
 
-.inventory__order-list-icon i {
-  position: relative;
-  display: block;
-  height: 3px;
-  border-radius: 2px;
-  background: #68818d;
-}
-
-.inventory__order-list-icon i::before {
-  position: absolute;
-  top: 0;
-  left: -5px;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: #68818d;
-  content: "";
+.inventory__order-list-icon svg {
+  width: 18px;
+  height: 18px;
 }
 
 .inventory__order-products b,
@@ -646,8 +644,11 @@
   box-shadow: 0 3px 8px rgb(0 0 0 / 18%);
   color: #8ca0a8;
   cursor: pointer;
-  font-size: 25px;
-  line-height: 1;
+}
+
+.inventory__order-details-close svg {
+  width: 20px;
+  height: 20px;
 }
 
 .inventory__order-details-close:focus-visible {
@@ -1006,8 +1007,11 @@
   box-shadow: 0 2px 8px rgb(47 68 74 / 18%);
   color: #8b989c;
   cursor: pointer;
-  font-size: 22px;
-  line-height: 1;
+}
+
+.inventory__modal-close svg {
+  width: 16px;
+  height: 16px;
 }
 
 .inventory__modal-dialog h2 {
@@ -1180,7 +1184,7 @@
   }
 
   .inventory__orders-layout--selected .inventory__order-list-icon {
-    display: flex;
+    display: grid;
   }
 
   .inventory__orders-layout--selected .inventory__order-date small {
@@ -1200,7 +1204,8 @@
     display: grid;
   }
 
-  .inventory__orders-layout--selected .inventory__order-select::after {
+  .inventory__orders-layout--selected .inventory__order-select::after,
+  .inventory__order-arrow {
     display: none;
   }
 }
@@ -1288,7 +1293,11 @@
   .inventory__order-list-icon {
     width: 32px;
     height: 32px;
-    padding: 0 7px;
+  }
+
+  .inventory__order-list-icon svg {
+    width: 16px;
+    height: 16px;
   }
 
   .inventory__order-products b {

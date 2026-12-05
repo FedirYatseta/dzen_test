@@ -1,3 +1,4 @@
+import { Trash2, X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { useI18n } from '../i18n/LocaleProvider.jsx'
@@ -33,7 +34,7 @@ const DeleteOrderDialog = ({ products, onCancel, onConfirm }) => {
           aria-label={t('orders.closeDialog')}
           onClick={onCancel}
         >
-          ×
+          <X aria-hidden="true" />
         </button>
         <h2 id="delete-order-title">
           {t('orders.confirm')}
@@ -70,9 +71,7 @@ const DeleteOrderDialog = ({ products, onCancel, onConfirm }) => {
             type="button"
             onClick={onConfirm}
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M8 9v8M12 9v8M16 9v8M5 6h14M9 6V4h6v2M7 6l1 15h8l1-15" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <Trash2 aria-hidden="true" />
             {t('orders.remove')}
           </button>
         </div>

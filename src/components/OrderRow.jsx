@@ -1,3 +1,4 @@
+import { ChevronRight, List } from 'lucide-react'
 import { useI18n } from '../i18n/LocaleProvider.jsx'
 import { productCountWord } from '../i18n/messages.js'
 import {
@@ -31,9 +32,7 @@ const OrderRow = ({ order, products, selected, onSelect, onDelete }) => {
         <h2 className="inventory__order-title">{order.title}</h2>
         <div className="inventory__order-products">
           <span className="inventory__order-list-icon" aria-hidden="true">
-            <i />
-            <i />
-            <i />
+            <List />
           </span>
           <span>
             <b>{productsForOrder.length}</b>
@@ -50,6 +49,7 @@ const OrderRow = ({ order, products, selected, onSelect, onDelete }) => {
           <small>{formatUsdAmount(totalByCurrency('USD'))}</small>
           <b>{formatUahAmount(totalByCurrency('UAH'))}</b>
         </div>
+        {selected && <ChevronRight className="inventory__order-arrow" aria-hidden="true" />}
       </button>
       <DeleteButton label={t('orders.delete')} onClick={() => onDelete(order)} />
     </article>

@@ -1,3 +1,4 @@
+import { Plus } from 'lucide-react'
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate, useParams } from 'react-router-dom'
@@ -37,7 +38,7 @@ const OrdersPage = () => {
           type="button"
           aria-label={t('orders.add')}
         >
-          +
+          <Plus aria-hidden="true" />
         </button>
         <h1>{t('orders.title')} <span>{`/ ${orders.length}`}</span></h1>
       </div>
