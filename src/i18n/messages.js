@@ -3,9 +3,11 @@ export const messages = {
     loading: 'Загрузка',
     nav: {
       label: 'Основная навигация',
+      dashboard: 'СВОДКА',
       orders: 'ПРИХОДЫ',
       products: 'ПРОДУКТЫ',
     },
+    dashboard: { title: 'Сводка' },
     locale: { label: 'Язык' },
     sessions: { label: 'Активные сессии' },
     orders: {
@@ -49,9 +51,11 @@ export const messages = {
     loading: 'Завантаження',
     nav: {
       label: 'Основна навігація',
+      dashboard: 'ЗВЕДЕННЯ',
       orders: 'ПРИХОДИ',
       products: 'ПРОДУКТИ',
     },
+    dashboard: { title: 'Зведення' },
     locale: { label: 'Мова' },
     sessions: { label: 'Активні сесії' },
     orders: {
@@ -95,9 +99,11 @@ export const messages = {
     loading: 'Loading',
     nav: {
       label: 'Main navigation',
+      dashboard: 'DASHBOARD',
       orders: 'ORDERS',
       products: 'PRODUCTS',
     },
+    dashboard: { title: 'Dashboard' },
     locale: { label: 'Language' },
     sessions: { label: 'Active sessions' },
     orders: {

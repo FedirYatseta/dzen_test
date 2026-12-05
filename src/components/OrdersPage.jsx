@@ -8,7 +8,6 @@ import { selectProducts } from '../features/products/productsSlice.js'
 import DeleteOrderDialog from './DeleteOrderDialog.jsx'
 import OrderDetails from './OrderDetails.jsx'
 import OrderRow from './OrderRow.jsx'
-import OrderTotalsChart from './OrderTotalsChart.jsx'
 
 const OrdersPage = () => {
   const { t } = useI18n()
@@ -42,12 +41,19 @@ const OrdersPage = () => {
         </button>
         <h1>{t('orders.title')} <span>{`/ ${orders.length}`}</span></h1>
       </div>
-      <OrderTotalsChart orders={orders} products={products} />
       <div
         className={`inventory__orders-layout${
           selectedOrder ? ' inventory__orders-layout--selected' : ''
         }`}
       >
+        {selectedOrder && (
+          <button
+            className="inventory__order-backdrop"
+            type="button"
+            aria-label={t('orders.close')}
+            onClick={() => navigate('/orders')}
+          />
+        )}
         <section className="inventory__orders" aria-label={t('orders.list')}>
           {orders.map((order) => (
             <OrderRow

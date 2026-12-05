@@ -8,6 +8,7 @@ import './App.css'
 import Sidebar from './components/Sidebar.jsx'
 import Topbar from './components/Topbar.jsx'
 
+const DashboardPage = lazy(() => import('./components/DashboardPage.jsx'))
 const OrdersPage = lazy(() => import('./components/OrdersPage.jsx'))
 const ProductsPage = lazy(() => import('./components/ProductsPage.jsx'))
 
@@ -36,6 +37,7 @@ const PageRoutes = () => {
       <Suspense fallback={<PageFallback />}>
         {catalogReady ? (
           <Routes location={location}>
+            <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/orders/:orderId?" element={<OrdersPage />} />
             <Route path="/products" element={<ProductsPage />} />
             <Route path="/" element={<Navigate to="/products" replace />} />
