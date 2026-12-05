@@ -1,12 +1,19 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { useDispatch } from 'react-redux'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { loadCatalog } from './api/catalog.js'
 import './App.css'
-import OrdersPage from './components/OrdersPage.jsx'
-import ProductsPage from './components/ProductsPage.jsx'
 import Sidebar from './components/Sidebar.jsx'
 import Topbar from './components/Topbar.jsx'
+
+const OrdersPage = lazy(() => import('./components/OrdersPage.jsx'))
+const ProductsPage = lazy(() => import('./components/ProductsPage.jsx'))
+
+const PageFallback = () => (
+  <main className="inventory__main col" aria-busy="true">
+    <p className="inventory__loading" role="status">Загрузка</p>
+  </main>
+)
 
 const PageRoutes = () => {
   const location = useLocation()
@@ -16,12 +23,14 @@ const PageRoutes = () => {
 
   return (
     <div className="inventory__pages col" key={pageKey}>
-      <Routes location={location}>
-        <Route path="/orders/:orderId?" element={<OrdersPage />} />
-        <Route path="/products" element={<ProductsPage />} />
-        <Route path="/" element={<Navigate to="/products" replace />} />
-        <Route path="*" element={<Navigate to="/products" replace />} />
-      </Routes>
+      <Suspense fallback={<PageFallback />}>
+        <Routes location={location}>
+          <Route path="/orders/:orderId?" element={<OrdersPage />} />
+          <Route path="/products" element={<ProductsPage />} />
+          <Route path="/" element={<Navigate to="/products" replace />} />
+          <Route path="*" element={<Navigate to="/products" replace />} />
+        </Routes>
+      </Suspense>
     </div>
   )
 }

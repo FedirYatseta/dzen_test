@@ -97,6 +97,12 @@
   animation: inventory-page-in 280ms ease;
 }
 
+.inventory__loading {
+  margin: 0;
+  color: #8b969c;
+  font-size: 14px;
+}
+
 .inventory__sidebar {
   width: 136px;
   flex: 0 0 136px;
