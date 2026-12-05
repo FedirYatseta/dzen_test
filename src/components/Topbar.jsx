@@ -1,11 +1,19 @@
 import { useEffect, useState } from 'react'
 import { useSessionCount } from '../features/sessions/useSessionCount.js'
+import { useI18n } from '../i18n/LocaleProvider.jsx'
 import { formatClock } from '../utils/dateTime.js'
 
+const locales = [
+  { id: 'ru', label: 'RU' },
+  { id: 'uk', label: 'UA' },
+  { id: 'en', label: 'EN' },
+]
+
 const Topbar = () => {
+  const { locale, setLocale, t } = useI18n()
   const [now, setNow] = useState(() => new Date())
   const sessions = useSessionCount()
-  const clock = formatClock(now)
+  const clock = formatClock(now, locale)
 
   useEffect(() => {
     const timerId = window.setInterval(() => {
@@ -24,11 +32,27 @@ const Topbar = () => {
         </svg>
         <span>INVENTORY</span>
       </div>
-      <time className="inventory__clock" dateTime={now.toISOString()}>
+      <div className="inventory__topbar-end">
+        <div className="inventory__locale" role="group" aria-label={t('locale.label')}>
+          {locales.map(({ id, label }) => (
+            <button
+              className={`inventory__locale-button${
+                locale === id ? ' inventory__locale-button--active' : ''
+              }`}
+              type="button"
+              aria-pressed={locale === id}
+              onClick={() => setLocale(id)}
+              key={id}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <time className="inventory__clock" dateTime={now.toISOString()}>
         <span className="inventory__clock-weekday">{clock.weekday}</span>
         <span className="inventory__clock-main">
           <span>{clock.date}</span>
-          <span className="inventory__sessions" aria-label="Активные сессии">
+          <span className="inventory__sessions" aria-label={t('sessions.label')}>
             {sessions}
           </span>
           <span className="inventory__clock-time">
@@ -39,7 +63,8 @@ const Topbar = () => {
             {clock.time}
           </span>
         </span>
-      </time>
+        </time>
+      </div>
     </header>
   )
 }

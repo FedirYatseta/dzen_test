@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react'
 import { useDispatch } from 'react-redux'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { loadCatalog } from './api/catalog.js'
+import { useI18n } from './i18n/LocaleProvider.jsx'
 import './App.css'
 import Sidebar from './components/Sidebar.jsx'
 import Topbar from './components/Topbar.jsx'
@@ -9,11 +10,15 @@ import Topbar from './components/Topbar.jsx'
 const OrdersPage = lazy(() => import('./components/OrdersPage.jsx'))
 const ProductsPage = lazy(() => import('./components/ProductsPage.jsx'))
 
-const PageFallback = () => (
-  <main className="inventory__main col" aria-busy="true">
-    <p className="inventory__loading" role="status">Загрузка</p>
-  </main>
-)
+const PageFallback = () => {
+  const { t } = useI18n()
+
+  return (
+    <main className="inventory__main col" aria-busy="true">
+      <p className="inventory__loading" role="status">{t('loading')}</p>
+    </main>
+  )
+}
 
 const PageRoutes = () => {
   const location = useLocation()

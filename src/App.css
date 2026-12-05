@@ -38,6 +38,31 @@
   height: 22px;
 }
 
+.inventory__topbar-end {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.inventory__locale {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.inventory__locale-button {
+  border: 0;
+  background: transparent;
+  color: #8b969c;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 4px 6px;
+}
+
+.inventory__locale-button--active {
+  color: #7eb63a;
+}
+
 .inventory__clock {
   display: grid;
   justify-items: end;

@@ -3,12 +3,14 @@ import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate, useParams } from 'react-router-dom'
 import { deleteOrder } from '../api/catalog.js'
 import { selectOrders } from '../features/orders/ordersSlice.js'
+import { useI18n } from '../i18n/LocaleProvider.jsx'
 import { selectProducts } from '../features/products/productsSlice.js'
 import DeleteOrderDialog from './DeleteOrderDialog.jsx'
 import OrderDetails from './OrderDetails.jsx'
 import OrderRow from './OrderRow.jsx'
 
 const OrdersPage = () => {
+  const { t } = useI18n()
   const dispatch = useDispatch()
   const navigate = useNavigate()
   const { orderId } = useParams()
@@ -33,18 +35,18 @@ const OrdersPage = () => {
         <button
           className="inventory__add-button"
           type="button"
-          aria-label="Добавить приход"
+          aria-label={t('orders.add')}
         >
           +
         </button>
-        <h1>Приходы <span>{`/ ${orders.length}`}</span></h1>
+        <h1>{t('orders.title')} <span>{`/ ${orders.length}`}</span></h1>
       </div>
       <div
         className={`inventory__orders-layout${
           selectedOrder ? ' inventory__orders-layout--selected' : ''
         }`}
       >
-        <section className="inventory__orders" aria-label="Список приходов">
+        <section className="inventory__orders" aria-label={t('orders.list')}>
           {orders.map((order) => (
             <OrderRow
               order={order}

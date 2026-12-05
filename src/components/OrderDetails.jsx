@@ -1,14 +1,18 @@
+import { useI18n } from '../i18n/LocaleProvider.jsx'
 import OrderProductRow from './OrderProductRow.jsx'
 
-const OrderDetails = ({ order, products, onClose }) => (
+const OrderDetails = ({ order, products, onClose }) => {
+  const { t } = useI18n()
+
+  return (
   <section
     className="inventory__order-details"
-    aria-label={`Товары в приходе ${order.title}`}
+    aria-label={t('orders.details', { title: order.title })}
   >
     <button
       className="inventory__order-details-close"
       type="button"
-      aria-label="Закрыть список товаров"
+      aria-label={t('orders.close')}
       onClick={onClose}
     >
       ×
@@ -23,11 +27,12 @@ const OrderDetails = ({ order, products, onClose }) => (
         ))
       ) : (
         <p className="inventory__order-empty">
-          В этом приходе пока нет товаров.
+          {t('orders.empty')}
         </p>
       )}
     </div>
   </section>
-)
+  )
+}
 
 export default OrderDetails

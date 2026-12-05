@@ -1,3 +1,5 @@
+import { useI18n } from '../i18n/LocaleProvider.jsx'
+import { typeLabel } from '../i18n/messages.js'
 import {
   formatDate,
   getDefaultPrice,
@@ -7,6 +9,7 @@ import DeleteButton from './DeleteButton.jsx'
 import ProductThumbnail from './ProductThumbnail.jsx'
 
 const ProductRow = (product) => {
+  const { locale, t } = useI18n()
   const {
     serialNumber,
     isNew,
@@ -34,34 +37,34 @@ const ProductRow = (product) => {
       </div>
       <div className="inventory__state">
         <span className={isNew ? 'inventory__state--free' : 'inventory__state--repair'}>
-          {isNew ? 'свободен' : 'В ремонте'}
+          {isNew ? t('products.free') : t('products.repair')}
         </span>
       </div>
       <div className="inventory__guarantee">
-        <span><small>с</small> {formatDate(guarantee.start)}</span>
-        <span><small>по</small> {formatDate(guarantee.end)}</span>
+        <span><small>{t('products.from')}</small> {formatDate(guarantee.start)}</span>
+        <span><small>{t('products.to')}</small> {formatDate(guarantee.end)}</span>
       </div>
       <div className="inventory__condition">
-        <b>{isNew ? 'новый' : 'Б/У'}</b>
+        <b>{isNew ? t('products.new') : t('products.used')}</b>
       </div>
       <div className="inventory__price">
         <small>{`${usdPrice.value} $`}</small>
         <b>{`${defaultPrice.value} ${defaultPrice.symbol}`}</b>
       </div>
       <div className="inventory__group">
-        <b>{type}</b>
+        <b>{typeLabel(locale, type)}</b>
       </div>
       <div className="inventory__specification">
         <b>{specification || '—'}</b>
       </div>
       <div className="inventory__assignment">—</div>
       <div className="inventory__incoming">
-        <b>{`Приход / ${order}`}</b>
+        <b>{t('products.order', { id: order })}</b>
       </div>
       <time className="inventory__row-date" dateTime={date.replace(' ', 'T')}>
         {formatDate(date)}
       </time>
-      <DeleteButton label="Удалити продукт" />
+      <DeleteButton label={t('products.delete')} />
     </article>
   )
 }

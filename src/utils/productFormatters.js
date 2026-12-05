@@ -1,17 +1,4 @@
-const MONTHS_SHORT = [
-  'Янв',
-  'Фев',
-  'Мар',
-  'Апр',
-  'Май',
-  'Июн',
-  'Июл',
-  'Авг',
-  'Сен',
-  'Окт',
-  'Ноя',
-  'Дек',
-]
+import { monthName } from '../i18n/calendar.js'
 
 const splitDate = (value) => {
   const [year, month, day] = value.slice(0, 10).split('-')
@@ -23,9 +10,9 @@ export const formatDate = (date) => {
   return `${day} / ${month} / ${year}`
 }
 
-export const formatLongDate = (value) => {
+export const formatLongDate = (value, locale = 'ru') => {
   const { year, month, day } = splitDate(value)
-  return `${day} / ${MONTHS_SHORT[Number(month) - 1]} / ${year}`
+  return `${day} / ${monthName(locale, Number(month) - 1)} / ${year}`
 }
 
 export const formatShortDate = (value) => {

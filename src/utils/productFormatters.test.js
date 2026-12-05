@@ -22,6 +22,8 @@ describe('order dates', () => {
 
   it('shows the long date with a Russian month name', () => {
     expect(formatLongDate(createdAt)).toBe('29 / Июн / 2017')
+    expect(formatLongDate(createdAt, 'uk')).toBe('29 / Чер / 2017')
+    expect(formatLongDate(createdAt, 'en')).toBe('29 / Jun / 2017')
   })
 
   it('shows the short date as day and month', () => {

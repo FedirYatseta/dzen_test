@@ -1,7 +1,11 @@
+import { useI18n } from '../i18n/LocaleProvider.jsx'
 import DeleteButton from './DeleteButton.jsx'
 import ProductThumbnail from './ProductThumbnail.jsx'
 
-const OrderProductRow = ({ product }) => (
+const OrderProductRow = ({ product }) => {
+  const { t } = useI18n()
+
+  return (
   <article className="inventory__order-product">
     <span
       className={`inventory__status-dot ${
@@ -22,10 +26,11 @@ const OrderProductRow = ({ product }) => (
           : 'inventory__order-product-state--repair'
       }`}
     >
-      {product.isNew ? 'Свободен' : 'В ремонте'}
+      {product.isNew ? t('products.freeLabel') : t('products.repair')}
     </span>
-    <DeleteButton label="Удалить товар" />
+    <DeleteButton label={t('orders.deleteProduct')} />
   </article>
-)
+  )
+}
 
 export default OrderProductRow

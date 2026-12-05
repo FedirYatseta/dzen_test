@@ -1,3 +1,5 @@
+import { useI18n } from '../i18n/LocaleProvider.jsx'
+import { productCountWord } from '../i18n/messages.js'
 import {
   formatLongDate,
   formatShortDate,
@@ -8,9 +10,9 @@ import {
 import DeleteButton from './DeleteButton.jsx'
 
 const OrderRow = ({ order, products, selected, onSelect, onDelete }) => {
+  const { locale, t } = useI18n()
   const productsForOrder = products.filter((product) => product.order === order.id)
-  const productsLabel =
-    productsForOrder.length === 1 ? 'Продукт' : 'Продукта'
+  const productsLabel = productCountWord(productsForOrder.length, locale)
   const totalByCurrency = (currency) => sumPrices(productsForOrder, currency)
 
   return (
@@ -23,7 +25,7 @@ const OrderRow = ({ order, products, selected, onSelect, onDelete }) => {
         className="inventory__order-select"
         type="button"
         onClick={onSelect}
-        aria-label={`Открыть приход: ${order.title}`}
+        aria-label={t('orders.open', { title: order.title })}
         aria-pressed={selected}
       >
         <h2 className="inventory__order-title">{order.title}</h2>
@@ -40,7 +42,7 @@ const OrderRow = ({ order, products, selected, onSelect, onDelete }) => {
         </div>
         <span className="inventory__order-date">
           <time dateTime={order.date.replace(' ', 'T')}>
-            {formatLongDate(order.date)}
+            {formatLongDate(order.date, locale)}
           </time>
           <small>{formatShortDate(order.date)}</small>
         </span>
@@ -49,7 +51,7 @@ const OrderRow = ({ order, products, selected, onSelect, onDelete }) => {
           <b>{formatUahAmount(totalByCurrency('UAH'))}</b>
         </div>
       </button>
-      <DeleteButton label="Удалить приход" onClick={() => onDelete(order)} />
+      <DeleteButton label={t('orders.delete')} onClick={() => onDelete(order)} />
     </article>
   )
 }

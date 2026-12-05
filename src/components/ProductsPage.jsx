@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 import { readProductType, writeProductType } from '../features/products/productTypeStorage.js'
 import { selectProducts } from '../features/products/productsSlice.js'
+import { useI18n } from '../i18n/LocaleProvider.jsx'
 import ProductFilters from './ProductFilters.jsx'
 import ProductTable from './ProductTable.jsx'
 
 const ProductsPage = () => {
+  const { t } = useI18n()
   const products = useSelector(selectProducts)
   const types = [...new Set(products.map(({ type }) => type))]
   const [selectedType, setSelectedType] = useState(readProductType)
@@ -18,7 +20,6 @@ const ProductsPage = () => {
     setSelectedType(type)
   }
 
-
   useEffect(() => {
     if (!selectedType || products.length === 0) return
     const typeExists = products.some((product) => product.type === selectedType)
@@ -30,7 +31,7 @@ const ProductsPage = () => {
   return (
     <main className="inventory__main col" id="products">
       <div className="inventory__title-row">
-        <h1>Продукты <span>{`/ ${filteredProducts.length}`}</span></h1>
+        <h1>{t('products.title')} <span>{`/ ${filteredProducts.length}`}</span></h1>
         <ProductFilters
           types={types}
           selectedType={selectedType}

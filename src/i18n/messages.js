@@ -1,0 +1,164 @@
+export const messages = {
+  ru: {
+    loading: 'Загрузка',
+    nav: {
+      label: 'Основная навигация',
+      orders: 'ПРИХОДЫ',
+      products: 'ПРОДУКТЫ',
+    },
+    locale: { label: 'Язык' },
+    sessions: { label: 'Активные сессии' },
+    orders: {
+      title: 'Приходы',
+      add: 'Добавить приход',
+      list: 'Список приходов',
+      open: 'Открыть приход: {title}',
+      delete: 'Удалить приход',
+      details: 'Товары в приходе {title}',
+      close: 'Закрыть список товаров',
+      empty: 'В этом приходе пока нет товаров.',
+      product: { one: 'Продукт', few: 'Продукта', many: 'Продуктов' },
+      deleteProduct: 'Удалить товар',
+      confirm: 'Вы уверены, что хотите удалить этот приход?',
+      cancel: 'Отменить',
+      remove: 'Удалить',
+      closeDialog: 'Закрыть',
+    },
+    products: {
+      title: 'Продукты',
+      list: 'Список продуктов',
+      type: 'Тип',
+      all: 'Все',
+      delete: 'Удалить продукт',
+      from: 'с',
+      to: 'по',
+      order: 'Приход / {id}',
+      free: 'свободен',
+      repair: 'В ремонте',
+      freeLabel: 'Свободен',
+      new: 'новый',
+      used: 'Б/У',
+    },
+    types: {
+      Monitors: 'Мониторы',
+      Laptops: 'Ноутбуки',
+    },
+  },
+  uk: {
+    loading: 'Завантаження',
+    nav: {
+      label: 'Основна навігація',
+      orders: 'ПРИХОДИ',
+      products: 'ПРОДУКТИ',
+    },
+    locale: { label: 'Мова' },
+    sessions: { label: 'Активні сесії' },
+    orders: {
+      title: 'Приходи',
+      add: 'Додати прихід',
+      list: 'Список приходів',
+      open: 'Відкрити прихід: {title}',
+      delete: 'Видалити прихід',
+      details: 'Товари в приході {title}',
+      close: 'Закрити список товарів',
+      empty: 'У цьому приході поки немає товарів.',
+      product: { one: 'Продукт', few: 'Продукти', many: 'Продуктів' },
+      deleteProduct: 'Видалити товар',
+      confirm: 'Ви впевнені, що хочете видалити цей прихід?',
+      cancel: 'Скасувати',
+      remove: 'Видалити',
+      closeDialog: 'Закрити',
+    },
+    products: {
+      title: 'Продукти',
+      list: 'Список продуктів',
+      type: 'Тип',
+      all: 'Усі',
+      delete: 'Видалити продукт',
+      from: 'з',
+      to: 'до',
+      order: 'Прихід / {id}',
+      free: 'вільний',
+      repair: 'У ремонті',
+      freeLabel: 'Вільний',
+      new: 'новий',
+      used: 'Вживаний',
+    },
+    types: {
+      Monitors: 'Монітори',
+      Laptops: 'Ноутбуки',
+    },
+  },
+  en: {
+    loading: 'Loading',
+    nav: {
+      label: 'Main navigation',
+      orders: 'ORDERS',
+      products: 'PRODUCTS',
+    },
+    locale: { label: 'Language' },
+    sessions: { label: 'Active sessions' },
+    orders: {
+      title: 'Orders',
+      add: 'Add order',
+      list: 'Order list',
+      open: 'Open order: {title}',
+      delete: 'Delete order',
+      details: 'Products in order {title}',
+      close: 'Close product list',
+      empty: 'This order has no products yet.',
+      product: { one: 'Product', few: 'Products', many: 'Products' },
+      deleteProduct: 'Delete product',
+      confirm: 'Are you sure you want to delete this order?',
+      cancel: 'Cancel',
+      remove: 'Delete',
+      closeDialog: 'Close',
+    },
+    products: {
+      title: 'Products',
+      list: 'Product list',
+      type: 'Type',
+      all: 'All',
+      delete: 'Delete product',
+      from: 'from',
+      to: 'to',
+      order: 'Order / {id}',
+      free: 'free',
+      repair: 'In repair',
+      freeLabel: 'Free',
+      new: 'new',
+      used: 'Used',
+    },
+    types: {
+      Monitors: 'Monitors',
+      Laptops: 'Laptops',
+    },
+  },
+}
+
+const readPath = (tree, key) =>
+  key.split('.').reduce((node, part) => node?.[part], tree)
+
+export const translate = (locale, key, vars = {}) => {
+  const template = readPath(messages[locale], key) ?? readPath(messages.ru, key)
+  if (typeof template !== 'string') return key
+  return template.replace(/\{(\w+)\}/g, (_, name) => vars[name] ?? '')
+}
+
+export const typeLabel = (locale, type) => {
+  const label = readPath(messages[locale], `types.${type}`)
+    ?? readPath(messages.ru, `types.${type}`)
+  return typeof label === 'string' ? label : type
+}
+
+const pluralForm = (count) => {
+  const value = Math.abs(count) % 100
+  const last = value % 10
+  if (value > 10 && value < 20) return 'many'
+  if (last === 1) return 'one'
+  if (last >= 2 && last <= 4) return 'few'
+  return 'many'
+}
+
+export const productCountWord = (count, locale) =>
+  translate(locale, `orders.product.${pluralForm(count)}`)

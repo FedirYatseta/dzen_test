@@ -1,4 +1,4 @@
 export const navigationItems = [
-  { label: 'ПРИХОДЫ', to: '/orders' },
-  { label: 'ПРОДУКТЫ', to: '/products' },
+  { labelKey: 'nav.orders', to: '/orders' },
+  { labelKey: 'nav.products', to: '/products' },
 ]
