@@ -2,6 +2,7 @@ import { useSelector } from 'react-redux'
 import { selectOrders } from '../features/orders/ordersSlice.js'
 import { selectProducts } from '../features/products/productsSlice.js'
 import { useI18n } from '../i18n/LocaleProvider.jsx'
+import OrdersMap from './OrdersMap.jsx'
 import OrderTotalsChart from './OrderTotalsChart.jsx'
 
 const DashboardPage = () => {
@@ -15,6 +16,7 @@ const DashboardPage = () => {
         <h1>{t('dashboard.title')}</h1>
       </div>
       <OrderTotalsChart orders={orders} products={products} />
+      <OrdersMap orders={orders} />
     </main>
   )
 }

@@ -338,6 +338,40 @@
   height: 360px;
 }
 
+.inventory__map-section {
+  max-width: 920px;
+}
+
+.inventory__map-section h2 {
+  margin: 8px 0 12px;
+  color: #35444a;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.inventory__map {
+  height: 360px;
+  border: 1px solid #d6e0e4;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.inventory__map-popup {
+  display: grid;
+  gap: 2px;
+  color: #293238;
+  font-size: 13px;
+}
+
+.inventory__map-popup a {
+  color: #5d7392;
+  font-weight: 700;
+}
+
+.inventory__map-popup small {
+  color: #8b969c;
+}
+
 .inventory__chart {
   flex: 0 0 auto;
   max-width: 560px;
@@ -1369,6 +1403,10 @@
 
   .inventory__chart-plot {
     height: 160px;
+  }
+
+  .inventory__map {
+    height: 240px;
   }
 
   .inventory__order-details {
