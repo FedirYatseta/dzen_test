@@ -1,5 +1,6 @@
 import { createServer } from 'node:http'
 import { Server } from 'socket.io'
+import { authenticate, verifyToken } from './auth.js'
 import { listOrders, listProducts, removeOrder } from './catalog.js'
 import { config } from './config.js'
 import { serveClient } from './static.js'
@@ -15,11 +16,36 @@ const applyCors = (req, res) => {
     res.setHeader('Access-Control-Allow-Origin', origin)
     res.setHeader('Vary', 'Origin')
   }
-  res.setHeader('Access-Control-Allow-Methods', 'GET, DELETE, OPTIONS')
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS')
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization')
 }
 
-const httpServer = createServer((req, res) => {
+const readJson = (req) => new Promise((resolve, reject) => {
+  const chunks = []
+  req.on('data', (chunk) => chunks.push(chunk))
+  req.on('end', () => {
+    try {
+      const text = Buffer.concat(chunks).toString()
+      resolve(text ? JSON.parse(text) : {})
+    } catch (error) {
+      reject(error)
+    }
+  })
+  req.on('error', reject)
+})
+
+const authorized = (req) => {
+  const header = req.headers.authorization ?? ''
+  const token = header.startsWith('Bearer ') ? header.slice(7) : ''
+  try {
+    verifyToken(token)
+    return true
+  } catch {
+    return false
+  }
+}
+
+const httpServer = createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`)
   if (url.pathname.startsWith('/socket.io')) return
 
@@ -28,6 +54,26 @@ const httpServer = createServer((req, res) => {
   if (req.method === 'OPTIONS') {
     res.writeHead(204)
     res.end()
+    return
+  }
+
+  if (req.method === 'POST' && url.pathname === '/api/auth/login') {
+    try {
+      const body = await readJson(req)
+      const token = authenticate(body.username, body.password)
+      if (!token) {
+        sendJson(res, 401, { message: 'Invalid credentials' })
+        return
+      }
+      sendJson(res, 200, { token })
+    } catch {
+      sendJson(res, 400, { message: 'Invalid request' })
+    }
+    return
+  }
+
+  if (url.pathname.startsWith('/api') && !authorized(req)) {
+    sendJson(res, 401, { message: 'Unauthorized' })
     return
   }
 
@@ -72,6 +118,15 @@ let sessions = 0
 const publishSessions = () => {
   io.emit('sessions', sessions)
 }
+
+io.use((socket, next) => {
+  try {
+    verifyToken(socket.handshake.auth?.token)
+    next()
+  } catch {
+    next(new Error('Unauthorized'))
+  }
+})
 
 io.on('connection', (socket) => {
   sessions += 1

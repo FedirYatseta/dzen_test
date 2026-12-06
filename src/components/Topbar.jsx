@@ -1,5 +1,6 @@
-import { Clock, Shield } from 'lucide-react'
+import { Clock, LogOut, Shield } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { useAuth } from '../features/auth/AuthProvider.jsx'
 import { useSessionCount } from '../features/sessions/useSessionCount.js'
 import { useI18n } from '../i18n/LocaleProvider.jsx'
 import { formatClock } from '../utils/dateTime.js'
@@ -12,8 +13,9 @@ const locales = [
 
 const Topbar = () => {
   const { locale, setLocale, t } = useI18n()
+  const { token, logout } = useAuth()
   const [now, setNow] = useState(() => new Date())
-  const sessions = useSessionCount()
+  const sessions = useSessionCount(token)
   const clock = formatClock(now, locale)
 
   useEffect(() => {
@@ -31,6 +33,10 @@ const Topbar = () => {
         <span>INVENTORY</span>
       </div>
       <div className="inventory__topbar-end">
+        <button className="inventory__logout" type="button" onClick={logout}>
+          <LogOut aria-hidden="true" />
+          {t('auth.logout')}
+        </button>
         <div className="inventory__locale" role="group" aria-label={t('locale.label')}>
           {locales.map(({ id, label }) => (
             <button

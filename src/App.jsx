@@ -2,9 +2,11 @@ import { lazy, Suspense, useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { loadCatalog } from './api/catalog.js'
+import { useAuth } from './features/auth/AuthProvider.jsx'
 import { selectCatalogReady } from './features/catalog/catalogSlice.js'
 import { useI18n } from './i18n/LocaleProvider.jsx'
 import './App.css'
+import LoginPage from './components/LoginPage.jsx'
 import Sidebar from './components/Sidebar.jsx'
 import Topbar from './components/Topbar.jsx'
 
@@ -51,7 +53,7 @@ const PageRoutes = () => {
   )
 }
 
-const App = () => {
+const InventoryApp = () => {
   const dispatch = useDispatch()
 
   useEffect(() => {
@@ -59,14 +61,22 @@ const App = () => {
   }, [dispatch])
 
   return (
-    <BrowserRouter>
-      <div className="inventory">
-        <Topbar />
-        <div className="inventory__layout row g-0">
-          <Sidebar />
-          <PageRoutes />
-        </div>
+    <div className="inventory">
+      <Topbar />
+      <div className="inventory__layout row g-0">
+        <Sidebar />
+        <PageRoutes />
       </div>
+    </div>
+  )
+}
+
+const App = () => {
+  const { token } = useAuth()
+
+  return (
+    <BrowserRouter>
+      {token ? <InventoryApp /> : <LoginPage />}
     </BrowserRouter>
   )
 }
