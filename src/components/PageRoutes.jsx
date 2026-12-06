@@ -4,9 +4,9 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { selectCatalogReady } from '../features/catalog/catalogSlice.js'
 import PageFallback from './PageFallback.jsx'
 
-const DashboardPage = lazy(() => import('./DashboardPage.jsx'))
-const OrdersPage = lazy(() => import('./OrdersPage.jsx'))
-const ProductsPage = lazy(() => import('./ProductsPage.jsx'))
+const DashboardPage = lazy(() => import('../pages/dashboard/DashboardPage.jsx'))
+const OrdersPage = lazy(() => import('../pages/orders/OrdersPage.jsx'))
+const ProductsPage = lazy(() => import('../pages/products/ProductsPage.jsx'))
 
 const PageRoutes = () => {
   const catalogReady = useSelector(selectCatalogReady)

@@ -1,14 +1,14 @@
 import { ChevronRight, List } from 'lucide-react'
-import { useI18n } from '../contexts/locale'
-import { productCountWord } from '../i18n/messages.js'
+import { useI18n } from '../../contexts/locale'
+import { productCountWord } from '../../i18n/messages.js'
 import {
   formatLongDate,
   formatShortDate,
   formatUahAmount,
   formatUsdAmount,
   sumPrices,
-} from '../utils/productFormatters.js'
-import DeleteButton from './DeleteButton.jsx'
+} from '../../utils/productFormatters.js'
+import DeleteButton from '../../components/DeleteButton.jsx'
 
 const OrderRow = ({ order, products, selected, onSelect, onDelete }) => {
   const { locale, t } = useI18n()

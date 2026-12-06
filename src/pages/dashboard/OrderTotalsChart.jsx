@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { useI18n } from '../contexts/locale'
+import { useI18n } from '../../contexts/locale'
 import {
   formatUahAmount,
   formatUsdAmount,
   orderTotals,
-} from '../utils/productFormatters.js'
+} from '../../utils/productFormatters.js'
 
 const currencies = ['USD', 'UAH']
 

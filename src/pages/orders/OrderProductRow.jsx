@@ -1,6 +1,6 @@
-import { useI18n } from '../contexts/locale'
-import DeleteButton from './DeleteButton.jsx'
-import ProductThumbnail from './ProductThumbnail.jsx'
+import { useI18n } from '../../contexts/locale'
+import DeleteButton from '../../components/DeleteButton.jsx'
+import ProductThumbnail from '../../components/ProductThumbnail.jsx'
 
 const OrderProductRow = ({ product }) => {
   const { t } = useI18n()

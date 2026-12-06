@@ -1,5 +1,5 @@
-import { useI18n } from '../contexts/locale'
-import { typeLabel } from '../i18n/messages.js'
+import { useI18n } from '../../contexts/locale'
+import { typeLabel } from '../../i18n/messages.js'
 
 const ProductFilters = ({ types, selectedType, onTypeChange }) => {
   const { locale, t } = useI18n()

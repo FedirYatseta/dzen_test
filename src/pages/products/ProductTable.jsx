@@ -1,4 +1,4 @@
-import { useI18n } from '../contexts/locale'
+import { useI18n } from '../../contexts/locale'
 import ProductRow from './ProductRow.jsx'
 
 const ProductTable = ({ products }) => {

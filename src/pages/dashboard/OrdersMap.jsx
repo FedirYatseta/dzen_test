@@ -1,7 +1,7 @@
 import { CircleMarker, MapContainer, Popup, TileLayer } from 'react-leaflet'
 import { Link } from 'react-router-dom'
-import { pinsForOrders } from '../data/orderLocations.js'
-import { useI18n } from '../contexts/locale'
+import { pinsForOrders } from '../../data/orderLocations.js'
+import { useI18n } from '../../contexts/locale'
 import 'leaflet/dist/leaflet.css'
 
 const markerStyle = {

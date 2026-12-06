@@ -1,7 +1,7 @@
 import { useSelector } from 'react-redux'
-import { selectOrders } from '../features/orders/ordersSlice.js'
-import { selectProducts } from '../features/products/productsSlice.js'
-import { useI18n } from '../contexts/locale'
+import { selectOrders } from '../../features/orders/ordersSlice.js'
+import { selectProducts } from '../../features/products/productsSlice.js'
+import { useI18n } from '../../contexts/locale'
 import OrdersMap from './OrdersMap.jsx'
 import OrderTotalsChart from './OrderTotalsChart.jsx'
 

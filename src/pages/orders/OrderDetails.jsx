@@ -1,5 +1,5 @@
 import { X } from 'lucide-react'
-import { useI18n } from '../contexts/locale'
+import { useI18n } from '../../contexts/locale'
 import OrderProductRow from './OrderProductRow.jsx'
 
 const OrderDetails = ({ order, products, onClose }) => {

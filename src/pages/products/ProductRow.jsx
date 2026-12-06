@@ -1,12 +1,12 @@
-import { useI18n } from '../contexts/locale'
-import { typeLabel } from '../i18n/messages.js'
+import { useI18n } from '../../contexts/locale'
+import { typeLabel } from '../../i18n/messages.js'
 import {
   formatDate,
   getDefaultPrice,
   getUsdPrice,
-} from '../utils/productFormatters.js'
-import DeleteButton from './DeleteButton.jsx'
-import ProductThumbnail from './ProductThumbnail.jsx'
+} from '../../utils/productFormatters.js'
+import DeleteButton from '../../components/DeleteButton.jsx'
+import ProductThumbnail from '../../components/ProductThumbnail.jsx'
 
 const ProductRow = (product) => {
   const { locale, t } = useI18n()
