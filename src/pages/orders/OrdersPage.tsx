@@ -1,9 +1,10 @@
 import { Plus } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useAppDispatch } from '../../app/store.ts'
 import { deleteOrder } from '../../api/catalog.ts'
+import { loadOrderProducts, type OrderProduct } from '../../api/orderProducts.ts'
 import { useI18n } from '../../contexts/locale'
 import { selectOrders } from '../../features/orders/ordersSlice.ts'
 import { selectProducts } from '../../features/products/productsSlice.ts'
@@ -20,11 +21,30 @@ const OrdersPage = () => {
   const orders = useSelector(selectOrders)
   const products = useSelector(selectProducts)
   const [orderToDelete, setOrderToDelete] = useState<Order | null>(null)
+  const [orderProducts, setOrderProducts] = useState<OrderProduct[] | null>(null)
   const selectedOrderId = Number(orderId)
   const selectedOrder = orders.find(({ id }) => id === selectedOrderId)
-  const selectedProducts = products.filter(
-    (product) => product.order === selectedOrder?.id,
-  )
+
+  useEffect(() => {
+    if (!selectedOrder) {
+      setOrderProducts(null)
+      return undefined
+    }
+
+    let ignore = false
+    setOrderProducts(null)
+    loadOrderProducts(selectedOrder.id)
+      .then((items) => {
+        if (!ignore) setOrderProducts(items)
+      })
+      .catch(() => {
+        if (!ignore) setOrderProducts([])
+      })
+
+    return () => {
+      ignore = true
+    }
+  }, [selectedOrder?.id])
 
   const confirmDelete = async () => {
     if (!orderToDelete) return
@@ -73,7 +93,7 @@ const OrdersPage = () => {
         {selectedOrder && (
           <OrderDetails
             order={selectedOrder}
-            products={selectedProducts}
+            products={orderProducts}
             onClose={() => navigate('/orders')}
           />
         )}

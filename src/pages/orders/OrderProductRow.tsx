@@ -1,9 +1,9 @@
-import { useI18n } from '../../contexts/locale'
+import type { OrderProduct } from '../../api/orderProducts.ts'
 import DeleteButton from '../../components/DeleteButton.tsx'
-import type { Product } from '../../types/catalog.ts'
 import ProductThumbnail from '../../components/ProductThumbnail.tsx'
+import { useI18n } from '../../contexts/locale'
 
-const OrderProductRow = ({ product }: { product: Product }) => {
+const OrderProductRow = ({ product }: { product: OrderProduct }) => {
   const { t } = useI18n()
 
   return (

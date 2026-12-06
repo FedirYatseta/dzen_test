@@ -16,6 +16,7 @@
     "@xyflow/react": "^13.0.3",
     "axios": "^1.22.0",
     "bootstrap": "^5.3.9",
+    "graphql": "^17.1.0",
     "jsonwebtoken": "^9.0.3",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.88.0",

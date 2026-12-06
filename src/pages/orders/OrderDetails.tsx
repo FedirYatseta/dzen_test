@@ -1,6 +1,7 @@
 import { X } from 'lucide-react'
+import type { OrderProduct } from '../../api/orderProducts.ts'
 import { useI18n } from '../../contexts/locale'
-import type { Order, Product } from '../../types/catalog.ts'
+import type { Order } from '../../types/catalog.ts'
 import OrderProductRow from './OrderProductRow.tsx'
 
 const OrderDetails = ({
@@ -9,7 +10,7 @@ const OrderDetails = ({
   onClose,
 }: {
   order: Order
-  products: Product[]
+  products: OrderProduct[] | null
   onClose: () => void
 }) => {
   const { t } = useI18n()
@@ -31,9 +32,9 @@ const OrderDetails = ({
       <h2>{order.title}</h2>
     </header>
     <div className="inventory__order-product-list">
-      {products.length ? (
-        products.map((product) => (
-          <OrderProductRow product={product} key={product.id} />
+      {products === null ? null : products.length ? (
+        products.map((product, index) => (
+          <OrderProductRow product={product} key={`${product.serialNumber}-${index}`} />
         ))
       ) : (
         <p className="inventory__order-empty">

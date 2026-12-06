@@ -2,6 +2,7 @@ import { createServer } from 'node:http'
 import { Server } from 'socket.io'
 import { authenticate, verifyToken } from './auth.js'
 import { listOrders, listProducts, removeOrder } from './catalog.js'
+import { executeOrderProducts } from './orderProducts.js'
 import { config } from './config.js'
 import { serveClient } from './static.js'
 
@@ -74,6 +75,20 @@ const httpServer = createServer(async (req, res) => {
 
   if (url.pathname.startsWith('/api') && !authorized(req)) {
     sendJson(res, 401, { message: 'Unauthorized' })
+    return
+  }
+
+  if (req.method === 'POST' && url.pathname === '/api/graphql') {
+    try {
+      const body = await readJson(req)
+      if (typeof body.query !== 'string') {
+        sendJson(res, 400, { message: 'Invalid request' })
+        return
+      }
+      sendJson(res, 200, await executeOrderProducts(body.query, body.variables))
+    } catch {
+      sendJson(res, 400, { message: 'Invalid request' })
+    }
     return
   }
 

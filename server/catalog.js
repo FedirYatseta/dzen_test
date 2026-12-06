@@ -1,5 +1,5 @@
-import { orders as initialOrders } from '../src/data/orders.js'
-import { products as initialProducts } from '../src/data/products.js'
+import { orders as initialOrders } from '../src/data/orders.ts'
+import { products as initialProducts } from '../src/data/products.ts'
 
 let orders = structuredClone(initialOrders)
 let products = structuredClone(initialProducts)
