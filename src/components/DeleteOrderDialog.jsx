@@ -1,7 +1,7 @@
 import { Trash2, X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
-import { useI18n } from '../i18n/LocaleProvider.jsx'
+import { useI18n } from '../contexts/locale'
 import ProductThumbnail from './ProductThumbnail.jsx'
 
 const DeleteOrderDialog = ({ products, onCancel, onConfirm }) => {

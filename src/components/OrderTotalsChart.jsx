@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { useI18n } from '../i18n/LocaleProvider.jsx'
+import { useI18n } from '../contexts/locale'
 import {
   formatUahAmount,
   formatUsdAmount,

@@ -1,8 +1,8 @@
 import { Clock, LogOut, Shield } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { useAuth } from '../features/auth/AuthProvider.jsx'
+import { useAuth } from '../contexts/auth'
 import { useSessionCount } from '../features/sessions/useSessionCount.js'
-import { useI18n } from '../i18n/LocaleProvider.jsx'
+import { useI18n } from '../contexts/locale'
 import { formatClock } from '../utils/dateTime.js'
 
 const locales = [

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Shield } from 'lucide-react'
-import { useAuth } from '../../contexts/auth'
-import { useI18n } from '../../contexts/locale'
+import { useAuth } from '../contexts/auth'
+import { useI18n } from '../contexts/locale'
 
 const locales = [
   { id: 'ru', label: 'RU' },

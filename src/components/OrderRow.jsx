@@ -1,5 +1,5 @@
 import { ChevronRight, List } from 'lucide-react'
-import { useI18n } from '../i18n/LocaleProvider.jsx'
+import { useI18n } from '../contexts/locale'
 import { productCountWord } from '../i18n/messages.js'
 import {
   formatLongDate,

@@ -1,8 +1,7 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { translate } from './messages.js'
-import { readLocale, writeLocale } from './localeStorage.js'
-
-const LocaleContext = createContext(null)
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { readLocale, writeLocale } from '../../i18n/localeStorage.js'
+import { translate } from '../../i18n/messages.js'
+import { LocaleContext } from './LocaleContext.js'
 
 export const LocaleProvider = ({ children }) => {
   const [locale, setLocaleState] = useState(readLocale)
@@ -20,10 +19,4 @@ export const LocaleProvider = ({ children }) => {
   const value = useMemo(() => ({ locale, setLocale, t }), [locale, setLocale, t])
 
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>
-}
-
-export const useI18n = () => {
-  const context = useContext(LocaleContext)
-  if (!context) throw new Error('useI18n must be used within LocaleProvider')
-  return context
 }

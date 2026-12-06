@@ -1,4 +1,4 @@
-import { useI18n } from '../i18n/LocaleProvider.jsx'
+import { useI18n } from '../contexts/locale'
 import DeleteButton from './DeleteButton.jsx'
 import ProductThumbnail from './ProductThumbnail.jsx'
 

@@ -5,17 +5,14 @@ import 'bootstrap/dist/css/bootstrap.min.css'
 import './index.css'
 import App from './App.jsx'
 import { store } from './app/store.js'
-import { AuthProvider } from './features/auth/AuthProvider.jsx'
-import { LocaleProvider } from './i18n/LocaleProvider.jsx'
+import { AppProviders } from './contexts'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <Provider store={store}>
-      <LocaleProvider>
-        <AuthProvider>
-          <App />
-        </AuthProvider>
-      </LocaleProvider>
+      <AppProviders>
+        <App />
+      </AppProviders>
     </Provider>
   </StrictMode>,
 )

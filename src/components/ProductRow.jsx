@@ -1,4 +1,4 @@
-import { useI18n } from '../i18n/LocaleProvider.jsx'
+import { useI18n } from '../contexts/locale'
 import { typeLabel } from '../i18n/messages.js'
 import {
   formatDate,

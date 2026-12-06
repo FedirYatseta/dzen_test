@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom'
 import { navigationItems } from '../config/navigation.js'
-import { useI18n } from '../i18n/LocaleProvider.jsx'
+import { useI18n } from '../contexts/locale'
 
 const Sidebar = () => {
   const { t } = useI18n()

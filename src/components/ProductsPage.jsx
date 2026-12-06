@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 import { readProductType, writeProductType } from '../features/products/productTypeStorage.js'
 import { selectProducts } from '../features/products/productsSlice.js'
-import { useI18n } from '../i18n/LocaleProvider.jsx'
+import { useI18n } from '../contexts/locale'
 import ProductFilters from './ProductFilters.jsx'
 import ProductTable from './ProductTable.jsx'
 
