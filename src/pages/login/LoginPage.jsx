@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useAuth } from '../../contexts/auth'
 import { useI18n } from '../../contexts/locale'
+import { isEmail } from '../../utils/email.js'
 
 const locales = [
   { id: 'ru', label: 'RU' },
@@ -25,6 +26,11 @@ const LoginPage = () => {
   })
 
   const required = (value) => value.trim().length > 0 || t('auth.required')
+  const email = (value) => {
+    const trimmed = value.trim()
+    if (!trimmed) return t('auth.required')
+    return isEmail(trimmed) || t('auth.email')
+  }
 
   const onSubmit = async ({ username, password }) => {
     clearErrors('root')
@@ -66,9 +72,10 @@ const LoginPage = () => {
         <label className="inventory__login-field">
           {t('auth.username')}
           <input
-            autoComplete="username"
+            type="email"
+            autoComplete="email"
             aria-invalid={errors.username ? 'true' : 'false'}
-            {...register('username', { validate: required })}
+            {...register('username', { validate: email })}
           />
         </label>
         <label className="inventory__login-field">
