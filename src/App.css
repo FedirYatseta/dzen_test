@@ -146,6 +146,39 @@
   outline: 3px solid rgb(119 181 43 / 20%);
 }
 
+.inventory__login-password {
+  position: relative;
+}
+
+.inventory__login-password input {
+  width: 100%;
+  padding-right: 42px;
+}
+
+.inventory__login-password-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: #8b969c;
+  cursor: pointer;
+}
+
+.inventory__login-password-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.inventory__login-password-toggle:hover,
+.inventory__login-password-toggle:focus-visible {
+  color: #5d8f28;
+}
+
 .inventory__login-error {
   margin: 0 0 12px;
   color: #e25b4a;

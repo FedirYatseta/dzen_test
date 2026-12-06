@@ -1,5 +1,6 @@
+import { Eye, EyeOff, Shield } from 'lucide-react'
 import { useState } from 'react'
-import { Shield } from 'lucide-react'
+import { useForm } from 'react-hook-form'
 import { useAuth } from '../../contexts/auth'
 import { useI18n } from '../../contexts/locale'
 
@@ -12,32 +13,33 @@ const locales = [
 const LoginPage = () => {
   const { login } = useAuth()
   const { locale, setLocale, t } = useI18n()
-  const [username, setUsername] = useState('')
-  const [password, setPassword] = useState('')
-  const [error, setError] = useState('')
-  const [pending, setPending] = useState(false)
+  const [passwordVisible, setPasswordVisible] = useState(false)
+  const {
+    register,
+    handleSubmit,
+    setError,
+    clearErrors,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    defaultValues: { username: '', password: '' },
+  })
 
-  const onSubmit = async (event) => {
-    event.preventDefault()
-    if (!username.trim() || !password) {
-      setError(t('auth.required'))
-      return
-    }
+  const required = (value) => value.trim().length > 0 || t('auth.required')
 
-    setError('')
-    setPending(true)
+  const onSubmit = async ({ username, password }) => {
+    clearErrors('root')
     try {
       await login(username.trim(), password)
     } catch {
-      setError(t('auth.error'))
-    } finally {
-      setPending(false)
+      setError('root', { message: t('auth.error') })
     }
   }
 
+  const message = errors.root?.message || errors.username?.message || errors.password?.message
+
   return (
     <main className="inventory__login">
-      <form className="inventory__login-card" onSubmit={onSubmit}>
+      <form className="inventory__login-card" onSubmit={handleSubmit(onSubmit)} noValidate>
         <div className="inventory__login-heading">
           <div className="inventory__brand">
             <Shield className="inventory__brand-mark" aria-hidden="true" />
@@ -64,26 +66,35 @@ const LoginPage = () => {
         <label className="inventory__login-field">
           {t('auth.username')}
           <input
-            name="username"
             autoComplete="username"
-            value={username}
-            onChange={(event) => setUsername(event.target.value)}
+            aria-invalid={errors.username ? 'true' : 'false'}
+            {...register('username', { validate: required })}
           />
         </label>
         <label className="inventory__login-field">
           {t('auth.password')}
-          <input
-            name="password"
-            type="password"
-            autoComplete="current-password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-          />
+          <span className="inventory__login-password">
+            <input
+              type={passwordVisible ? 'text' : 'password'}
+              autoComplete="current-password"
+              aria-invalid={errors.password ? 'true' : 'false'}
+              {...register('password', { validate: required })}
+            />
+            <button
+              className="inventory__login-password-toggle"
+              type="button"
+              aria-pressed={passwordVisible}
+              aria-label={t(passwordVisible ? 'auth.hidePassword' : 'auth.showPassword')}
+              onClick={() => setPasswordVisible((visible) => !visible)}
+            >
+              {passwordVisible ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+            </button>
+          </span>
         </label>
-        {error && (
-          <p className="inventory__login-error" role="alert">{error}</p>
+        {message && (
+          <p className="inventory__login-error" role="alert">{message}</p>
         )}
-        <button className="inventory__login-submit" type="submit" disabled={pending}>
+        <button className="inventory__login-submit" type="submit" disabled={isSubmitting}>
           {t('auth.submit')}
         </button>
       </form>
