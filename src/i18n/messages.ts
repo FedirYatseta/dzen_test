@@ -7,7 +7,7 @@ export const messages = {
       orders: 'ПРИХОДЫ',
       products: 'ПРОДУКТЫ',
     },
-    dashboard: { title: 'Сводка', map: 'Карта приходов' },
+    dashboard: { title: 'Сводка', map: 'Карта приходов', graph: 'Связи приходов и продуктов' },
     cities: { kyiv: 'Киев', lviv: 'Львов', odesa: 'Одесса' },
     locale: { label: 'Язык' },
     auth: {
@@ -69,7 +69,7 @@ export const messages = {
       orders: 'ПРИХОДИ',
       products: 'ПРОДУКТИ',
     },
-    dashboard: { title: 'Зведення', map: 'Карта приходів' },
+    dashboard: { title: 'Зведення', map: 'Карта приходів', graph: 'Зв’язки приходів і продуктів' },
     cities: { kyiv: 'Київ', lviv: 'Львів', odesa: 'Одеса' },
     locale: { label: 'Мова' },
     auth: {
@@ -131,7 +131,7 @@ export const messages = {
       orders: 'ORDERS',
       products: 'PRODUCTS',
     },
-    dashboard: { title: 'Dashboard', map: 'Order map' },
+    dashboard: { title: 'Dashboard', map: 'Order map', graph: 'Order and product links' },
     cities: { kyiv: 'Kyiv', lviv: 'Lviv', odesa: 'Odesa' },
     locale: { label: 'Language' },
     auth: {

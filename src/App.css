@@ -499,6 +499,57 @@
   background: #fff;
 }
 
+.inventory__graph-section {
+  max-width: 920px;
+}
+
+.inventory__graph-section h2 {
+  margin: 8px 0 12px;
+  color: #35444a;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.inventory__graph {
+  height: 420px;
+  border: 1px solid #d6e0e4;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.inventory__graph .react-flow {
+  --xy-background-color: #fff;
+  background: #fff;
+}
+
+.inventory__graph-node {
+  width: 180px;
+  padding: 8px 12px;
+  overflow: hidden;
+  border: 1px solid #d6e0e4;
+  border-radius: 10px;
+  background: #fff;
+  color: #35444a;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inventory__graph-node--order {
+  border-color: #79bd36;
+  background: #f3f8ec;
+  cursor: pointer;
+}
+
+.inventory__graph .react-flow__handle {
+  width: 8px;
+  height: 8px;
+  border: 0;
+  background: #79bd36;
+}
+
 .inventory__map-popup {
   display: grid;
   gap: 2px;
@@ -1550,6 +1601,10 @@
 
   .inventory__map {
     height: 240px;
+  }
+
+  .inventory__graph {
+    height: 280px;
   }
 
   .inventory__order-details {
