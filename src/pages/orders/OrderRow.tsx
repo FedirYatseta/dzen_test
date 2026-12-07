@@ -6,28 +6,26 @@ import {
   formatShortDate,
   formatUahAmount,
   formatUsdAmount,
-  sumPrices,
 } from '../../utils/productFormatters.ts'
-import type { Order, Product } from '../../types/catalog.ts'
+import type { Order } from '../../types/catalog.ts'
+import type { OrderSummary } from '../../workers/orderSummaries.ts'
 import DeleteButton from '../../components/DeleteButton.tsx'
 
 const OrderRow = ({
   order,
-  products,
+  summary,
   selected,
   onSelect,
   onDelete,
 }: {
   order: Order
-  products: Product[]
+  summary: OrderSummary
   selected: boolean
   onSelect: () => void
   onDelete: (order: Order) => void
 }) => {
   const { locale, t } = useI18n()
-  const productsForOrder = products.filter((product) => product.order === order.id)
-  const productsLabel = productCountWord(productsForOrder.length, locale)
-  const totalByCurrency = (currency: string) => sumPrices(productsForOrder, currency)
+  const productsLabel = productCountWord(summary.count, locale)
 
   return (
     <article
@@ -48,7 +46,7 @@ const OrderRow = ({
             <List />
           </span>
           <span>
-            <b>{productsForOrder.length}</b>
+            <b>{summary.count}</b>
             <small>{productsLabel}</small>
           </span>
         </div>
@@ -59,8 +57,8 @@ const OrderRow = ({
           <small>{formatShortDate(order.date)}</small>
         </span>
         <div className="inventory__order-price">
-          <small>{formatUsdAmount(totalByCurrency('USD'))}</small>
-          <b>{formatUahAmount(totalByCurrency('UAH'))}</b>
+          <small>{formatUsdAmount(summary.usd)}</small>
+          <b>{formatUahAmount(summary.uah)}</b>
         </div>
         {selected && <ChevronRight className="inventory__order-arrow" aria-hidden="true" />}
       </button>

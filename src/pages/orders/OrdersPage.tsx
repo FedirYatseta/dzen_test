@@ -6,6 +6,7 @@ import { useAppDispatch } from '../../app/store.ts'
 import { deleteOrder } from '../../api/catalog.ts'
 import { loadOrderProducts, type OrderProduct } from '../../api/orderProducts.ts'
 import { useI18n } from '../../contexts/locale'
+import { selectOrderSummaries } from '../../features/orders/orderSummariesSlice.ts'
 import { selectOrders } from '../../features/orders/ordersSlice.ts'
 import { selectProducts } from '../../features/products/productsSlice.ts'
 import type { Order } from '../../types/catalog.ts'
@@ -20,6 +21,7 @@ const OrdersPage = () => {
   const { orderId } = useParams()
   const orders = useSelector(selectOrders)
   const products = useSelector(selectProducts)
+  const summaries = useSelector(selectOrderSummaries)
   const [orderToDelete, setOrderToDelete] = useState<Order | null>(null)
   const [orderProducts, setOrderProducts] = useState<OrderProduct[] | null>(null)
   const selectedOrderId = Number(orderId)
@@ -82,7 +84,13 @@ const OrdersPage = () => {
           {orders.map((order) => (
             <OrderRow
               order={order}
-              products={products}
+              summary={summaries.find((summary) => summary.id === order.id) ?? {
+                id: order.id,
+                title: order.title,
+                count: 0,
+                usd: 0,
+                uah: 0,
+              }}
               selected={order.id === selectedOrderId}
               onSelect={() => navigate(`/orders/${order.id}`)}
               onDelete={setOrderToDelete}

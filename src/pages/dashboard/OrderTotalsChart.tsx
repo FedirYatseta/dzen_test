@@ -1,22 +1,25 @@
 import { useState } from 'react'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { useI18n } from '../../contexts/locale'
-import type { Order, Product } from '../../types/catalog.ts'
 import {
   formatUahAmount,
   formatUsdAmount,
-  orderTotals,
 } from '../../utils/productFormatters.ts'
+import type { OrderSummary } from '../../workers/orderSummaries.ts'
 
 const currencies = ['USD', 'UAH']
 
 const formatTotal = (currency: string, total: number) =>
   currency === 'USD' ? formatUsdAmount(total) : formatUahAmount(total)
 
-const OrderTotalsChart = ({ orders, products }: { orders: Order[], products: Product[] }) => {
+const OrderTotalsChart = ({ summaries }: { summaries: OrderSummary[] }) => {
   const { t } = useI18n()
   const [currency, setCurrency] = useState('USD')
-  const rows = orderTotals(orders, products, currency)
+  const rows = summaries.map((summary) => ({
+    id: summary.id,
+    title: summary.title,
+    total: currency === 'USD' ? summary.usd : summary.uah,
+  }))
 
   if (rows.length === 0) return null
 
