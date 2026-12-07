@@ -481,6 +481,11 @@
   height: 360px;
 }
 
+.inventory__widget-fallback {
+  max-width: 920px;
+  height: 400px;
+}
+
 .inventory__map-section {
   max-width: 920px;
 }
