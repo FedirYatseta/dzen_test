@@ -1,4 +1,5 @@
 import type { AppDispatch, RootState } from '../app/store.ts'
+import { publish } from '../events/bus.ts'
 import { catalogReady } from '../features/catalog/catalogSlice.ts'
 import { summariesLoaded } from '../features/orders/orderSummariesSlice.ts'
 import { orderRemoved, ordersLoaded } from '../features/orders/ordersSlice.ts'
@@ -32,4 +33,5 @@ export const deleteOrder = (id: number) => async (
   dispatch(productsRemovedByOrder(id))
   const { orders, products } = getState()
   dispatch(summariesLoaded(await summarizeOrdersOffThread(orders.items, products.items)))
+  publish('order:deleted', { id })
 }

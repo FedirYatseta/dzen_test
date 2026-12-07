@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useCallback, useMemo, useState, type ReactNode } from 'react'
+import { useAppEvent } from '../../events/useAppEvent.ts'
 import { requestToken } from '../../api/auth.ts'
 import { clearToken, readToken, writeToken } from '../../features/auth/tokenStorage.ts'
 import { disconnectSessionSocket } from '../../features/sessions/useSessionCount.ts'
@@ -13,10 +14,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setToken(null)
   }, [])
 
-  useEffect(() => {
-    window.addEventListener('inventory:unauthorized', endSession)
-    return () => window.removeEventListener('inventory:unauthorized', endSession)
-  }, [endSession])
+  useAppEvent('auth:unauthorized', endSession)
 
   const login = useCallback(async (username: string, password: string) => {
     const nextToken = await requestToken(username, password)

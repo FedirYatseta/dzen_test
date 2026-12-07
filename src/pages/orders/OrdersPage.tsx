@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useAppDispatch } from '../../app/store.ts'
+import { useAppEvent } from '../../events/useAppEvent.ts'
 import { deleteOrder } from '../../api/catalog.ts'
 import { loadOrderProducts, type OrderProduct } from '../../api/orderProducts.ts'
 import { useI18n } from '../../contexts/locale'
@@ -48,11 +49,14 @@ const OrdersPage = () => {
     }
   }, [selectedOrder?.id])
 
+  useAppEvent('order:deleted', ({ id }) => {
+    if (selectedOrder?.id === id) navigate('/orders')
+    setOrderToDelete(null)
+  })
+
   const confirmDelete = async () => {
     if (!orderToDelete) return
     await dispatch(deleteOrder(orderToDelete.id))
-    if (selectedOrder?.id === orderToDelete.id) navigate('/orders')
-    setOrderToDelete(null)
   }
 
   return (

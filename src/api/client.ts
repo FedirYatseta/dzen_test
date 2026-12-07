@@ -1,5 +1,6 @@
 import axios from 'axios'
-import { clearToken, readToken } from '../features/auth/tokenStorage.ts'
+import { publish } from '../events/bus.ts'
+import { readToken } from '../features/auth/tokenStorage.ts'
 
 export const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || '',
@@ -16,8 +17,7 @@ api.interceptors.response.use(
   (error) => {
     const url = error.config?.url ?? ''
     if (error.response?.status === 401 && !url.endsWith('/api/auth/login')) {
-      clearToken()
-      window.dispatchEvent(new Event('inventory:unauthorized'))
+      publish('auth:unauthorized')
     }
     return Promise.reject(error)
   },
