@@ -128,6 +128,8 @@ const io = new Server(httpServer, {
   cors: {
     origin: config.clientOrigins,
   },
+  pingInterval: 10000,
+  pingTimeout: 5000,
 })
 
 let sessions = 0
@@ -148,6 +150,10 @@ io.use((socket, next) => {
   io.on('connection', (socket) => {
     sessions += 1
     publishSessions()
+
+    socket.on('sync', () => {
+      socket.emit('sessions', sessions)
+    })
 
     socket.on('disconnect', () => {
       sessions = Math.max(0, sessions - 1)
