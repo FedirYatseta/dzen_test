@@ -4,6 +4,11 @@ import { products as initialProducts } from '../src/data/products.ts'
 let orders = structuredClone(initialOrders)
 let products = structuredClone(initialProducts)
 
+export const restoreCatalog = () => {
+  orders = structuredClone(initialOrders)
+  products = structuredClone(initialProducts)
+}
+
 export const listOrders = () => orders
 
 export const listProducts = () => products

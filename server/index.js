@@ -1,4 +1,5 @@
 import { createServer } from 'node:http'
+import { pathToFileURL } from 'node:url'
 import { Server } from 'socket.io'
 import { authenticate, verifyToken } from './auth.js'
 import { listOrders, listProducts, removeOrder } from './catalog.js'
@@ -46,7 +47,8 @@ const authorized = (req) => {
   }
 }
 
-const httpServer = createServer(async (req, res) => {
+export const createApiServer = () => {
+  const httpServer = createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`)
   if (url.pathname.startsWith('/socket.io')) return
 
@@ -143,16 +145,25 @@ io.use((socket, next) => {
   }
 })
 
-io.on('connection', (socket) => {
-  sessions += 1
-  publishSessions()
-
-  socket.on('disconnect', () => {
-    sessions = Math.max(0, sessions - 1)
+  io.on('connection', (socket) => {
+    sessions += 1
     publishSessions()
-  })
-})
 
-httpServer.listen(config.port, config.host, () => {
-  console.log(`API and session socket listening on ${config.host}:${config.port}`)
-})
+    socket.on('disconnect', () => {
+      sessions = Math.max(0, sessions - 1)
+      publishSessions()
+    })
+  })
+
+  return { httpServer, io }
+}
+
+const isDirectRun = Boolean(process.argv[1])
+  && import.meta.url === pathToFileURL(process.argv[1]).href
+
+if (isDirectRun) {
+  const { httpServer } = createApiServer()
+  httpServer.listen(config.port, config.host, () => {
+    console.log(`API and session socket listening on ${config.host}:${config.port}`)
+  })
+}
