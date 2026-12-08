@@ -59,4 +59,6 @@ Open http://localhost:3001. The sign-in is the same.
 
 `db/schema.sql` describes the same orders, products, and prices. The running API still keeps the catalog in memory and does not connect to MySQL.
 
-In MySQL Workbench, use File, New Model, Import, Reverse Engineer MySQL Create Script, and choose this file to see the diagram. The script can also be executed on MySQL 8.
+The current MySQL Workbench has no model or diagram menu. On the connected `dzen@127.0.0.1:3307` session, refresh Schemas and expand `dzen`: `orders`, `products`, and `product_prices`.
+
+`db/schema.sql` is for an empty MySQL 8 server. Running it again fails, because the tables and seed rows already exist.

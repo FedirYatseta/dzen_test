@@ -1,9 +1,9 @@
 -- Catalog schema for the same orders and products the app already shows.
 -- The API does not read this file. It still keeps the catalog in memory.
 --
--- MySQL Workbench diagram:
---   File, New Model, Import, Reverse Engineer MySQL Create Script, then choose this file.
--- Or open the script and execute it on MySQL 8.
+-- Run this once on an empty MySQL 8 server. A second run fails because the
+-- tables and seed rows already exist. This Workbench has no ER diagram:
+-- inspect schema `dzen` in the Schemas list after the script has been applied.
 
 CREATE DATABASE IF NOT EXISTS dzen
   CHARACTER SET utf8mb4
