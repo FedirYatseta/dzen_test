@@ -54,3 +54,9 @@ docker run --rm -p 3001:3001 dzen
 ```
 
 Open http://localhost:3001. The sign-in is the same.
+
+## Database schema
+
+`db/schema.sql` describes the same orders, products, and prices. The running API still keeps the catalog in memory and does not connect to MySQL.
+
+In MySQL Workbench, use File, New Model, Import, Reverse Engineer MySQL Create Script, and choose this file to see the diagram. The script can also be executed on MySQL 8.
