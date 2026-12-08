@@ -1,24 +1,56 @@
 # Dzen
 
-A starter project built with React, Vite, Redux Toolkit, and Bootstrap.
+An orders and products catalog. The React client talks to a server that serves the catalog, sign-in, and the session counter.
 
-## Getting Started
+## What it does
+
+- Sign in with an email and a password. The password can be shown, and an invalid email is not submitted.
+- The interface has three languages: RU, UA, and EN. The language and the token are stored in the browser.
+- The top bar shows the current date and time and the number of open sessions.
+- **Dashboard**: order totals in US dollars and hryvnia, a map of the order cities, and a diagram of each order linked to its products.
+- **Orders**: the list opens beside the products of the selected order and can be closed. Each date is shown in two formats, and each total is shown in two currencies. Deleting an order asks for confirmation and removes that order together with its products.
+- **Products**: the list is filtered by one type. The chosen type is remembered.
+- The app can be installed as a PWA.
+
+Demo sign-in: `admin@inventory.test` / `inventory`.
+
+## Local setup
+
+Node.js 22+ is required, and the client and the API run in two terminals.
 
 ```bash
 npm install
+```
+
+Windows: `copy .env.example .env`. macOS and Linux: `cp .env.example .env`.
+
+```bash
+npm run server
+```
+
+```bash
 npm run dev
 ```
 
-Use `npm run build` to create a production build, and `npm run lint` to run
-the code linter.
+Client: http://localhost:5173. API and socket: http://localhost:3001.
 
-## Project Structure
+The catalog lives in the API process memory. Restarting `npm run server` brings back 3 orders and 6 products.
 
-- `src/app/store.js` — Redux store configuration.
-- `src/features/` — Redux slices and feature modules.
-- `src/App.jsx` and `src/App.css` — the starter screen and BEM styles.
-- `src/index.css` — global styles.
+## Checks
 
-Bootstrap is imported globally in `src/main.jsx`. Component-specific classes
-follow BEM naming conventions with the `app` block.
-"# dzen_test" 
+```bash
+npm test
+npm run lint
+npm run build
+```
+
+## Docker
+
+The image builds the client and serves it together with the API on one port.
+
+```bash
+docker build -t dzen .
+docker run --rm -p 3001:3001 dzen
+```
+
+Open http://localhost:3001. The sign-in is the same.
