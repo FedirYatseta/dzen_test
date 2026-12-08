@@ -2,7 +2,7 @@ import { lazy, Suspense } from 'react'
 import { BrowserRouter } from 'react-router-dom'
 import { useAuth } from './contexts/auth'
 import './App.css'
-import PageFallback from './components/PageFallback.tsx'
+import TopLoader from './components/TopLoader.tsx'
 
 const InventoryApp = lazy(() => import('./components/InventoryApp.tsx'))
 const LoginPage = lazy(() => import('./pages/login/LoginPage.tsx'))
@@ -12,7 +12,7 @@ const App = () => {
 
   return (
     <BrowserRouter>
-      <Suspense fallback={<PageFallback />}>
+      <Suspense fallback={<TopLoader />}>
         {token ? <InventoryApp /> : <LoginPage />}
       </Suspense>
     </BrowserRouter>
